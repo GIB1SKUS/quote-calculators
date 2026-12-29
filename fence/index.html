@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote calculator</title>
+<style>
+:root { --ink:#1b211e; --soft:#59635d; --paper:#fff; --page:#eef2ea; --line:#d3dacf; --green:#2c5a37; --sky:#dcebf0; color-scheme:light; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--page); color:var(--ink); font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif; }
+header { background:var(--sky); }
+.top { max-width:1120px; margin:auto; padding:18px 24px 0; }
+.top .row span { font-size:14px; }
+#biz { font-weight:700; font-size:16px !important; }
+h1 { font-size:clamp(30px,5vw,46px); line-height:1.1; letter-spacing:-.02em; margin:26px 0 6px; text-wrap:balance; }
+.top p { margin:0 0 6px; }
+#art svg { display:block; width:100%; height:clamp(190px,27vw,330px); }
+main { max-width:1120px; margin:auto; padding:32px 24px 48px; display:grid; grid-template-columns:minmax(0,1fr) 400px; gap:48px; align-items:start; }
+h2 { font-size:20px; margin:0 0 12px; }
+.row { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.field { border:0; padding:0 0 22px; margin:0 0 22px; border-bottom:1px solid var(--line); min-width:0; }
+.field > .row label, legend, .name { font-weight:600; padding:0; }
+.name small { display:block; font-weight:400; color:var(--soft); }
+.hint { margin:4px 0 0; font-size:14px; color:var(--soft); }
+.num { display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
+input[type=number], .text { font:inherit; color:inherit; background:var(--paper); border:1px solid #95a096; border-radius:6px; padding:9px 11px; }
+input[type=number] { width:92px; text-align:right; font-variant-numeric:tabular-nums; }
+input[type=range] { width:100%; height:32px; margin:8px 0 0; accent-color:var(--green); }
+.choices { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.choices label { position:relative; }
+.choices input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+.choices span { display:block; padding:10px 15px; border:1px solid #95a096; border-radius:6px; background:var(--paper); }
+.choices input:checked + span { background:var(--green); border-color:var(--green); color:#fff; }
+.choices input:disabled + span { color:#7b857e; background:transparent; border-style:dashed; }
+.choices input:disabled { cursor:not-allowed; }
+.stepper { display:flex; align-items:center; }
+.stepper output { width:44px; text-align:center; font-weight:600; font-variant-numeric:tabular-nums; }
+button { font:inherit; color:inherit; cursor:pointer; border-radius:6px; }
+.stepper button { width:44px; height:44px; font-size:20px; border:1px solid #95a096; background:var(--paper); }
+button:disabled { opacity:.4; cursor:not-allowed; }
+.check { display:flex; align-items:center; gap:12px; font-weight:600; border:0; cursor:pointer; }
+.check input { width:22px; height:22px; accent-color:var(--green); }
+.msg { color:#9b2c16; font-weight:600; margin:0; }
+.msg:not(:empty) { margin:0 0 16px; }
+aside { background:var(--paper); border-radius:10px; padding:26px; position:sticky; top:20px; }
+#total { font-size:34px; line-height:1.15; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+#per { margin:2px 0 14px; color:var(--soft); }
+.line { display:flex; justify-content:space-between; gap:16px; padding:7px 0; border-top:1px solid var(--line); font-variant-numeric:tabular-nums; }
+.small { font-size:14px; color:var(--soft); margin:10px 0 0; }
+form { margin-top:24px; }
+form label { display:block; font-weight:600; margin-bottom:12px; }
+.text { display:block; width:100%; margin-top:4px; font-weight:400; }
+.primary { width:100%; padding:13px; background:var(--green); color:#fff; border:0; font-weight:600; }
+.primary:hover:enabled { background:#21472b; }
+.plain { background:none; border:1px solid var(--ink); padding:10px 16px; }
+#sent { margin-top:18px; }
+#sent pre { white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.5 ui-monospace,Consolas,monospace; background:var(--page); padding:14px; border-radius:6px; margin:8px 0 0; }
+.owner { background:var(--ink); color:#f1f4ee; }
+.owner > div { max-width:1120px; margin:auto; padding:36px 24px; }
+.owner .row { flex-wrap:wrap; }
+.owner p { margin:0; max-width:60ch; color:#c3ccc4; }
+.owner .plain { border-color:#c3ccc4; }
+#owner { margin-top:28px; display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:48px; align-items:start; }
+#owner .line { border-color:#465049; }
+#rates { columns:2; column-gap:32px; }
+#rates fieldset { border:0; padding:0; margin:0 0 22px; break-inside:avoid; }
+.rate { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:5px 0; }
+.rate .num { font-size:14px; color:#c3ccc4; }
+.rate .num input { width:78px; padding:6px 8px; color:var(--ink); }
+#reset { margin-top:18px; }
+:focus-visible, .choices input:focus-visible + span { outline:3px solid #d08a1d; outline-offset:2px; }
+.bar { display:none; }
+@media (max-width:900px) {
+  main, #owner { grid-template-columns:minmax(0,1fr); gap:28px; }
+  aside { position:static; }
+  .bar { display:flex; position:sticky; bottom:0; background:var(--paper); border-top:1px solid var(--line); padding:10px 20px; justify-content:space-between; align-items:center; gap:12px; font-weight:700; }
+  .bar a { background:var(--green); color:#fff; padding:10px 16px; border-radius:6px; text-decoration:none; font-weight:600; white-space:nowrap; }
+}
+@media (max-width:560px) {
+  .top, main, .owner > div { padding-left:18px; padding-right:18px; }
+  aside { padding:20px; }
+  #total { font-size:29px; }
+  #rates { columns:1; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="row"><span id="biz"></span><span>Demo with sample prices</span></div>
+    <h1 id="title"></h1>
+    <p id="lead"></p>
+  </div>
+  <div id="art"></div>
+</header>
+<main>
+  <section aria-label="Your project">
+    <p id="notice" class="hint" role="status"></p>
+    <div id="fields"></div>
+  </section>
+  <aside id="estimate">
+    <h2>Your estimate</h2>
+    <p id="error" class="msg" role="alert"></p>
+    <div id="result">
+      <div id="total" aria-live="polite"></div>
+      <p id="per"></p>
+      <div id="groups"></div>
+      <p class="small">Estimate before tax and permits. The final price follows a site visit.</p>
+    </div>
+    <form id="form" novalidate>
+      <h2>Get an exact quote</h2>
+      <label>Name<input class="text" name="name" autocomplete="name"></label>
+      <label>Email or phone<input class="text" id="contact" name="contact" aria-describedby="contactErr"></label>
+      <p id="contactErr" class="msg" role="alert"></p>
+      <label>ZIP code<input class="text" name="zip" autocomplete="postal-code" inputmode="numeric"></label>
+      <button class="primary" id="send">Request my quote</button>
+    </form>
+    <div id="sent" tabindex="-1" hidden>
+      <strong>This is a demo, so nothing was sent.</strong> The business would get this email:
+      <pre id="mail"></pre>
+    </div>
+  </aside>
+</main>
+<section class="owner" aria-label="Owner view">
+  <div>
+    <div class="row">
+      <div><h2>For the business owner</h2><p>Change your prices and markup, and see the material list behind each quote. Customers do not see this part.</p></div>
+      <button class="plain" id="ownerBtn" aria-expanded="false" aria-controls="owner">Open owner view</button>
+    </div>
+    <div id="owner" hidden>
+      <div><div id="rates"></div><button class="plain" id="reset">Restore sample prices</button></div>
+      <div><h2>Material list</h2><div id="takeoff"></div></div>
+    </div>
+  </div>
+</section>
+<div class="bar"><span id="barTotal"></span><a href="#estimate">See estimate</a></div>
+<script>// Shared price engine. Knows nothing about fences: it only adds up a bill.
+(function (root) {
+  const defaults = list => Object.fromEntries(list.map(f => [f.key, f.value]));
+  const round = (n, step) => Math.round(n / step) * step;
+
+  // Low and high ends of the range the customer sees.
+  const LOW = 0.95, HIGH = 1.1;
+
+  function quote(calc, values, rates) {
+    const res = calc.compute(values, rates);
+    if (res.error) return res;
+    const k = 1 + res.markup / 100;
+    const cost = res.items.reduce((s, i) => s + i.total, 0);
+    const price = cost * k;
+    const groups = [];
+    for (const it of res.items) {
+      let g = groups.find(x => x.label === it.group);
+      if (!g) groups.push(g = { label: it.group, total: 0 });
+      g.total += it.total * k;
+    }
+    return {
+      items: res.items, groups, cost, price, margin: price - cost,
+      low: round(price * LOW, 50), high: round(price * HIGH, 50),
+      perUnit: { value: price / res.perUnit.qty, label: res.perUnit.label },
+    };
+  }
+
+  // Number typed by a person: keep it inside the field's limits.
+  function clamp(raw, f) {
+    const n = parseFloat(String(raw).replace(',', '.'));
+    if (!Number.isFinite(n)) return null;
+    return Math.min(f.max ?? Infinity, Math.max(f.min ?? 0, n));
+  }
+
+  const money = n => '$' + Math.round(n).toLocaleString('en-US');
+  const api = { defaults, quote, clamp, money };
+  if (typeof module !== 'undefined') module.exports = api; else root.ENGINE = api;
+})(this);
+</script>
+<script>// Fence calculator: fields, sample prices, the maths and the drawing.
+// A new calculator is one more file with the same shape.
+(function (root) {
+  const MATERIALS = {
+    pine: { label: 'Pine, pressure-treated', heights: [4, 6, 8] },
+    cedar: { label: 'Cedar', heights: [4, 6, 8] },
+    vinyl: { label: 'Vinyl', heights: [4, 6, 8] },
+    chain: { label: 'Chain link', heights: [4, 6] },
+    aluminum: { label: 'Aluminum', heights: [4, 6] },
+  };
+  const BAY = 8;           // ft between posts
+  const PICKET_IN = 5.5;   // picket width, inches
+  const WASTE = 1.05;      // 5% cutting waste on pickets
+  const WALK = 4, DRIVE = 10; // gate openings, ft
+
+  const fields = [
+    { key: 'length', type: 'range', label: 'Total fence length', unit: 'ft', min: 20, max: 600, step: 5, value: 150, hint: 'Include the gates.' },
+    { key: 'material', type: 'choice', label: 'Material', value: 'cedar', options: () => Object.entries(MATERIALS).map(([v, m]) => ({ value: v, label: m.label })) },
+    { key: 'height', type: 'choice', label: 'Height', value: 6, options: v => [4, 6, 8].map(h => ({ value: h, label: h + ' ft', disabled: !MATERIALS[v.material].heights.includes(h) })) },
+    { key: 'walkGates', type: 'stepper', label: 'Walk gates', note: '4 ft wide', min: 0, max: 6, value: 1 },
+    { key: 'driveGates', type: 'stepper', label: 'Driveway gates', note: '10 ft wide', min: 0, max: 3, value: 0 },
+    { key: 'corners', type: 'stepper', label: 'Corners', min: 0, max: 12, value: 2 },
+    { key: 'ground', type: 'choice', label: 'Ground', value: 'flat', options: () => [{ value: 'flat', label: 'Flat' }, { value: 'gentle', label: 'Gentle slope' }, { value: 'steep', label: 'Steep slope' }] },
+    { key: 'removal', type: 'toggle', label: 'Remove and haul away the old fence', value: false },
+  ];
+
+  // Sample prices only. Each contractor replaces them with their own.
+  const rates = [
+    { group: 'Wood', key: 'pinePicket', label: 'Pine picket, 6 ft', unit: 'each', value: 3 },
+    { group: 'Wood', key: 'cedarPicket', label: 'Cedar picket, 6 ft', unit: 'each', value: 5 },
+    { group: 'Wood', key: 'rail', label: 'Rail, 8 ft', unit: 'each', value: 7 },
+    { group: 'Wood', key: 'woodPost', label: 'Wood post', unit: 'each', value: 16 },
+    { group: 'Panels', key: 'vinylPanel', label: 'Vinyl panel, 6 × 8 ft', unit: 'each', value: 105 },
+    { group: 'Panels', key: 'aluminumPanel', label: 'Aluminum panel, 6 × 8 ft', unit: 'each', value: 150 },
+    { group: 'Panels', key: 'panelPost', label: 'Vinyl or aluminum post', unit: 'each', value: 38 },
+    { group: 'Chain link', key: 'chainFabric', label: 'Mesh and top rail, 6 ft', unit: 'per ft', value: 7 },
+    { group: 'Chain link', key: 'chainPost', label: 'Steel post', unit: 'each', value: 20 },
+    { group: 'Gates and concrete', key: 'walkGate', label: 'Walk gate, installed', unit: 'each', value: 350 },
+    { group: 'Gates and concrete', key: 'driveGate', label: 'Driveway gate, installed', unit: 'each', value: 1100 },
+    { group: 'Gates and concrete', key: 'concrete', label: 'Concrete bag, 50 lb', unit: 'each', value: 6 },
+    { group: 'Labor and margin', key: 'labor', label: 'Installation, 6 ft fence', unit: 'per ft', value: 16 },
+    { group: 'Labor and margin', key: 'removal', label: 'Old fence removal', unit: 'per ft', value: 5 },
+    { group: 'Labor and margin', key: 'markup', label: 'Markup', unit: '%', value: 20 },
+  ];
+
+  const HEIGHT_LABOR = { 4: 0.85, 6: 1, 8: 1.3 };
+  const GROUND_LABOR = { flat: 1, gentle: 1.12, steep: 1.3 };
+
+  // Keep the form valid when one choice rules out another.
+  function normalize(v) {
+    const allowed = MATERIALS[v.material].heights;
+    if (allowed.includes(v.height)) return { values: v };
+    const height = allowed[allowed.length - 1];
+    return { values: { ...v, height }, notice: `${MATERIALS[v.material].label} goes up to ${height} ft, so the height was changed.` };
+  }
+
+  function takeoff(v) {
+    const opening = v.walkGates * WALK + v.driveGates * DRIVE;
+    const net = v.length - opening;
+    const gates = v.walkGates + v.driveGates;
+    const bays = Math.ceil(net / BAY);
+    // One end post, one more for each gate opening, one for the cut bay at each corner.
+    const posts = bays + 1 + gates + v.corners;
+    return { net, bays, posts, gates, bags: posts * 2 };
+  }
+
+  function compute(v, r) {
+    const t = takeoff(v);
+    if (t.net < BAY) return { error: 'The gates take up almost the whole fence. Add length or remove a gate.' };
+    const size = v.height / 6; // prices are for 6 ft
+    const items = [];
+    const add = (group, label, qty, unit, price) => qty > 0 && items.push({ group, label, qty, unit, price, total: qty * price });
+
+    if (v.material === 'pine' || v.material === 'cedar') {
+      add('Fence materials', 'Pickets', Math.ceil(t.net * 12 / PICKET_IN * WASTE), 'pcs', r[v.material + 'Picket'] * size);
+      add('Fence materials', 'Rails', t.bays * (v.height === 4 ? 2 : v.height === 6 ? 3 : 4), 'pcs', r.rail);
+      add('Posts and concrete', 'Posts', t.posts, 'pcs', r.woodPost * size);
+    } else if (v.material === 'chain') {
+      add('Fence materials', 'Mesh and top rail', t.net, 'ft', r.chainFabric * size);
+      add('Posts and concrete', 'Posts', t.posts, 'pcs', r.chainPost * size);
+    } else {
+      add('Fence materials', 'Panels', t.bays, 'pcs', r[v.material + 'Panel'] * size);
+      add('Posts and concrete', 'Posts', t.posts, 'pcs', r.panelPost * size);
+    }
+    add('Posts and concrete', 'Concrete bags', t.bags, 'bags', r.concrete);
+    add('Gates', 'Walk gates', v.walkGates, 'pcs', r.walkGate * size);
+    add('Gates', 'Driveway gates', v.driveGates, 'pcs', r.driveGate * size);
+    add('Installation', 'Labor', t.net, 'ft', r.labor * HEIGHT_LABOR[v.height] * GROUND_LABOR[v.ground]);
+    if (v.removal) add('Old fence removal', 'Removal and haul-away', v.length, 'ft', r.removal);
+    return { items, markup: r.markup, perUnit: { qty: v.length, label: 'per foot' } };
+  }
+
+  function summary(v) {
+    const plural = (n, s) => `${n} ${s}${n === 1 ? '' : 's'}`;
+    const g = { flat: 'flat ground', gentle: 'gentle slope', steep: 'steep slope' }[v.ground];
+    return [`${v.length} ft of ${v.height} ft ${MATERIALS[v.material].label.toLowerCase()} fence`,
+      `${plural(v.walkGates, 'walk gate')}, ${plural(v.driveGates, 'driveway gate')}, ${plural(v.corners, 'corner')}`,
+      `${g}${v.removal ? ', old fence to remove' : ''}`];
+  }
+
+  // Elevation drawing to scale: 18 px = 1 ft.
+  function draw(v) {
+    const S = 18, H = v.height * S, W = 880, base = 226;
+    const step = { flat: 0, gentle: 6, steep: 13 }[v.ground];
+    const C = {
+      pine: ['#d9bd84', '#b8955a', '#a98448'], cedar: ['#b9764a', '#8f5230', '#7d4527'],
+      vinyl: ['#ffffff', '#cfd6d2', '#f3f5f3'], chain: ['none', '#8b979b', '#6f7c81'], aluminum: ['none', '#22292b', '#22292b'],
+    }[v.material];
+    const rect = (x, y, w, h, f, extra = '') => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${f}" ${extra}/>`;
+    const fill = (x, w, y0, h) => {
+      let s = '';
+      if (v.material === 'chain') {
+        s += rect(x, y0, w, h, 'url(#mesh)') + rect(x, y0, w, 3, C[1]) + rect(x, y0 + h - 3, w, 2, C[1]);
+      } else if (v.material === 'aluminum') {
+        for (let i = 4; i < w; i += 7) s += rect(x + i, y0, 2, h, C[1]);
+        s += rect(x, y0 + 8, w, 3, C[1]) + rect(x, y0 + h - 12, w, 3, C[1]);
+      } else {
+        const pw = v.material === 'vinyl' ? 12 : 8.25;
+        const n = Math.max(1, Math.round(w / pw)), p = w / n;
+        for (let i = 0; i < n; i++) {
+          const a = x + i * p, b = a + p;
+          s += v.material === 'vinyl' ? rect(a, y0, p, h, C[0], `stroke="${C[1]}" stroke-width="1"`)
+            : `<path d="M${a.toFixed(1)} ${y0 + h}V${y0 + 4}l2.5-4H${(b - 2.5).toFixed(1)}l2.5 4V${y0 + h}z" fill="${C[0]}" stroke="${C[1]}" stroke-width=".8"/>`;
+        }
+        if (v.material === 'vinyl') s += rect(x, y0 - 2, w, 6, C[2], `stroke="${C[1]}"`) + rect(x, y0 + h - 8, w, 6, C[2], `stroke="${C[1]}"`);
+      }
+      return s;
+    };
+    const plan = ['bay', v.walkGates ? 'walk' : 'bay', v.driveGates ? 'drive' : 'bay', 'bay', 'bay', 'bay', 'bay'];
+    let x = 34, i = 0, body = '', ground = `M0 ${base + step}H34`;
+    const post = (px, y) => rect(px - 4, y - H - 6, 8, H + 6, C[2], `stroke="${C[1]}" stroke-width="1"`);
+    for (const kind of plan) {
+      if (x > W) break;
+      const w = (kind === 'walk' ? WALK : kind === 'drive' ? DRIVE : BAY) * S, y = base - i * step + (step ? 10 : 0);
+      ground += `L${x} ${y}L${x + w} ${y - step}`;
+      if (kind === 'bay') body += fill(x, w, y - H, H - 3);
+      else {
+        const leaves = kind === 'drive' ? 2 : 1, lw = (w - 10) / leaves;
+        for (let k = 0; k < leaves; k++) {
+          const gx = x + 5 + k * lw;
+          body += fill(gx + 1, lw - 2, y - H + 6, H - 12)
+            + `<path d="M${gx + 3} ${y - 10}L${gx + lw - 3} ${y - H + 10}" stroke="${C[1]}" stroke-width="4"/>`
+            + rect(gx + 1, y - H + 6, lw - 2, H - 12, 'none', `stroke="${C[1]}" stroke-width="3"`);
+        }
+        body += `<circle cx="${kind === 'drive' ? x + w / 2 + 7 : x + w - 13}" cy="${y - H / 2}" r="3.5" fill="#1b211e"/>`;
+      }
+      body += post(x, y) + (x + w < W ? post(x + w, y) : '');
+      x += w; i++;
+    }
+    const top = base + (step ? 10 : 0) - H;
+    return `<svg viewBox="0 0 ${W} 270" preserveAspectRatio="xMinYMax slice" role="img" aria-label="Drawing of a ${v.height} ft ${MATERIALS[v.material].label} fence">
+      <defs><pattern id="mesh" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0L9 9M9 0L0 9" stroke="#8b979b" stroke-width="1"/></pattern></defs>
+      <path d="M0 190Q180 128 400 168T880 132V270H0z" fill="#b9cda9"/>
+      ${body}<path d="${ground}L${W} ${base - i * step}V270H0z" fill="#6f9152"/>
+      <path d="M14 ${top}V${top + H}M9 ${top}h10M9 ${top + H}h10" stroke="#1b211e" stroke-width="1.5"/>
+      <text x="22" y="${top - 12}" font-size="15" font-weight="600" fill="#1b211e">${v.height} ft</text></svg>`;
+  }
+
+  const calc = { id: 'fence', title: 'Fence cost calculator', lead: 'Set your fence below. The price updates as you go.', business: 'Sample Fence Co.', subject: 'New fence quote request', fields, rates, normalize, takeoff, compute, summary, draw };
+  if (typeof module !== 'undefined') module.exports = calc; else root.CALC = calc;
+})(this);
+</script>
+<script>// Shared interface: builds the form from CALC.fields and shows the quote.
+(function () {
+  const { defaults, quote, clamp, money } = ENGINE;
+  let values = defaults(CALC.fields), rates = defaults(CALC.rates), last = null;
+  const $ = id => document.getElementById(id);
+  const el = (tag, props = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) k in n ? n[k] = v : n.setAttribute(k, v);
+    n.append(...kids);
+    return n;
+  };
+  const painters = [];
+
+  function set(key, value) {
+    const res = CALC.normalize({ ...values, [key]: value });
+    values = res.values;
+    $('notice').textContent = res.notice || '';
+    paint();
+  }
+
+  const builders = {
+    range(f) {
+      const num = el('input', { type: 'number', id: f.key, min: f.min, max: f.max, value: f.value, inputMode: 'numeric' });
+      const bar = el('input', { type: 'range', min: f.min, max: f.max, step: f.step, 'aria-label': f.label });
+      bar.oninput = () => set(f.key, +bar.value);
+      num.oninput = () => { const n = parseFloat(num.value); if (n >= f.min && n <= f.max) set(f.key, n); };
+      num.onchange = () => { const n = clamp(num.value, f); set(f.key, n ?? values[f.key]); num.value = values[f.key]; };
+      painters.push(() => { bar.value = values[f.key]; if (document.activeElement !== num) num.value = values[f.key]; });
+      return el('div', { className: 'field' },
+        el('div', { className: 'row' }, el('label', { htmlFor: f.key, textContent: f.label }), el('span', { className: 'num' }, num, f.unit)),
+        bar, el('p', { className: 'hint', textContent: `${f.min} to ${f.max} ${f.unit}. ${f.hint || ''}` }));
+    },
+    choice(f) {
+      const box = el('div', { className: 'choices' });
+      const btns = f.options(values).map(o => {
+        const input = el('input', { type: 'radio', name: f.key, value: o.value });
+        input.onchange = () => set(f.key, o.value);
+        box.append(el('label', {}, input, el('span', { textContent: o.label })));
+        return input;
+      });
+      painters.push(() => f.options(values).forEach((o, i) => { btns[i].disabled = !!o.disabled; btns[i].checked = values[f.key] === o.value; }));
+      return el('fieldset', { className: 'field' }, el('legend', { textContent: f.label }), box);
+    },
+    stepper(f) {
+      const out = el('output');
+      const less = el('button', { type: 'button', textContent: '−', 'aria-label': 'Fewer: ' + f.label });
+      const more = el('button', { type: 'button', textContent: '+', 'aria-label': 'More: ' + f.label });
+      less.onclick = () => set(f.key, Math.max(f.min, values[f.key] - 1));
+      more.onclick = () => set(f.key, Math.min(f.max, values[f.key] + 1));
+      painters.push(() => { out.textContent = values[f.key]; less.disabled = values[f.key] <= f.min; more.disabled = values[f.key] >= f.max; });
+      const name = el('span', { className: 'name', textContent: f.label });
+      if (f.note) name.append(el('small', { textContent: f.note }));
+      return el('div', { className: 'field row step' }, name, el('div', { className: 'stepper' }, less, out, more));
+    },
+    toggle(f) {
+      const input = el('input', { type: 'checkbox' });
+      input.onchange = () => set(f.key, input.checked);
+      painters.push(() => { input.checked = values[f.key]; });
+      return el('label', { className: 'field check' }, input, f.label);
+    },
+  };
+
+  const line = (a, b) => el('div', { className: 'line' }, el('span', { textContent: a }), el('span', { textContent: b }));
+
+  function paint() {
+    painters.forEach(p => p());
+    $('art').innerHTML = CALC.draw(values);
+    const q = last = quote(CALC, values, rates);
+    const bad = !!q.error;
+    $('error').textContent = q.error || '';
+    $('result').hidden = bad;
+    $('send').disabled = bad;
+    $('barTotal').textContent = bad ? 'Check the form' : `${money(q.low)} – ${money(q.high)}`;
+    if (bad) return;
+    $('total').textContent = `${money(q.low)} – ${money(q.high)}`;
+    $('per').textContent = `About ${money(q.perUnit.value)} ${q.perUnit.label}`;
+    $('groups').replaceChildren(...q.groups.map(g => line(g.label, money(g.total))));
+    $('takeoff').replaceChildren(...q.items.map(i => line(`${i.label}: ${i.qty} ${i.unit}`, money(i.total))),
+      line('Your cost', money(q.cost)), line(`Markup ${rates.markup}%`, money(q.margin)), line('Price', money(q.price)));
+  }
+
+  // Page
+  document.title = `${CALC.title} | ${CALC.business}`;
+  $('biz').textContent = CALC.business;
+  $('title').textContent = CALC.title;
+  $('lead').textContent = CALC.lead;
+  $('fields').append(...CALC.fields.map(f => builders[f.type](f)));
+
+  // Owner's prices
+  function buildRates() {
+    const groups = [...new Set(CALC.rates.map(r => r.group))];
+    $('rates').replaceChildren(...groups.map(g => el('fieldset', {}, el('legend', { textContent: g }), ...CALC.rates.filter(r => r.group === g).map(r => {
+      const input = el('input', { type: 'number', min: 0, step: 'any', value: rates[r.key] });
+      input.oninput = () => { const n = clamp(input.value, { min: 0, max: 100000 }); if (n !== null) { rates[r.key] = n; paint(); } };
+      input.onchange = () => { input.value = rates[r.key]; };
+      return el('label', { className: 'rate' }, el('span', { textContent: r.label }, ), el('span', { className: 'num' }, input, r.unit));
+    }))));
+  }
+  buildRates();
+  $('ownerBtn').onclick = () => {
+    const open = $('owner').hidden;
+    $('owner').hidden = !open;
+    $('ownerBtn').setAttribute('aria-expanded', open);
+    $('ownerBtn').textContent = open ? 'Close owner view' : 'Open owner view';
+    if (open) $('owner').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  $('reset').onclick = () => { rates = defaults(CALC.rates); buildRates(); paint(); };
+
+  // Lead form. The demo shows the email instead of sending it.
+  $('form').onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target));
+    const contact = d.contact.trim();
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || contact.replace(/\D/g, '').length >= 7;
+    $('contactErr').textContent = ok ? '' : 'Enter an email address or a phone number.';
+    if (!ok) return $('contact').focus();
+    if (last.error) return;
+    $('mail').textContent = [`Subject: ${CALC.subject}`, '', `Name: ${d.name.trim()}`, `Contact: ${contact}`, `ZIP code: ${d.zip.trim() || 'not given'}`, '',
+      ...CALC.summary(values), '', `Shown to customer: ${money(last.low)} – ${money(last.high)}`, `Calculated price: ${money(last.price)}`, `Your cost: ${money(last.cost)}`].join('\n');
+    $('sent').hidden = false;
+    $('sent').focus();
+  };
+
+  paint();
+})();
+</script>
+</body>
+</html>
