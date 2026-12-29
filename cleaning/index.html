@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home cleaning price | Sample Cleaning Co.</title>
+<style>
+:root { --ink:#16246f; --soft:#4a5696; --page:#ffd43b; --line:#d5dbf6; --edge:#8d98d6; --accent:#2136a8; --on:#fff; --focus:#e02f55; --r:12px; --ownerBg:#16246f; --ownerInk:#fff;
+  --display:"Arial Rounded MT Bold",ui-rounded,"SF Pro Rounded","Nunito","Trebuchet MS",sans-serif; --body:"Trebuchet MS",ui-rounded,"Nunito",system-ui,sans-serif; }
+* { box-sizing:border-box; min-width:0; }
+[hidden] { display:none !important; }
+html { scroll-padding-top:16px; }
+body { margin:0; background:var(--page); color:var(--ink); font:16px/1.5 var(--body); color-scheme:light; overflow-x:clip; }
+h1, h2, h3, legend { font-family:var(--display); }
+h1, h2, h3, p { margin:0; }
+button, input, select { font:inherit; color:inherit; }
+button { cursor:pointer; }
+button:disabled { opacity:.4; cursor:not-allowed; }
+svg { display:block; }
+svg text { font-family:var(--body); }
+[data-k] { cursor:pointer; }
+fieldset { border:0; margin:0; padding:0; }
+legend, .name, .row > label { font-weight:700; padding:0; }
+.row { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.name small { display:block; font-weight:400; color:var(--soft); font-size:14px; }
+.hint, .small { font-size:14px; color:var(--soft); }
+.num { display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
+input[type=number], .text { background:#fff; color:#1a1a1a; border:1px solid var(--edge); border-radius:var(--r); padding:9px 11px; }
+input[type=number] { width:88px; text-align:right; font-variant-numeric:tabular-nums; }
+input[type=range] { width:100%; height:34px; margin:6px 0 0; accent-color:var(--accent); }
+.choices { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.choices label { position:relative; }
+.choices input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+.choices span { display:block; padding:10px 15px; border:1px solid var(--edge); border-radius:var(--r); background:#fff; }
+.choices input:checked + span { background:var(--accent); border-color:var(--accent); color:var(--on); }
+.choices input:disabled + span { opacity:.5; border-style:dashed; }
+.choices input:disabled { cursor:not-allowed; }
+.stepper { display:flex; align-items:center; }
+.stepper output { width:40px; text-align:center; font-weight:700; font-variant-numeric:tabular-nums; }
+.stepper button { width:44px; height:44px; font-size:20px; border:1px solid var(--edge); background:#fff; border-radius:var(--r); }
+.check { display:flex; align-items:center; gap:12px; font-weight:700; min-height:44px; cursor:pointer; }
+.check input { flex:none; width:22px; height:22px; margin:0; accent-color:var(--accent); }
+.msg { color:#a3240f; font-weight:700; }
+#notice { font-weight:700; }
+#notice:empty, .msg:empty { display:none; }
+.total { font-family:var(--display); font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; }
+.line { display:flex; justify-content:space-between; gap:16px; padding:7px 0; border-top:1px solid var(--line); font-variant-numeric:tabular-nums; }
+form label { display:block; font-weight:700; margin-bottom:12px; }
+.text { display:block; width:100%; margin-top:4px; font-weight:400; }
+form .msg { margin:0 0 12px; }
+.primary { width:100%; padding:14px; background:var(--accent); color:var(--on); border:0; border-radius:var(--r); font-weight:700; }
+.plain { background:none; border:1px solid currentColor; border-radius:var(--r); padding:10px 16px; }
+#sent { margin-top:18px; }
+#sent pre { white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.5 ui-monospace,Consolas,monospace; background:#f1f1ee; color:#1a1a1a; padding:14px; border-radius:var(--r); margin:8px 0 0; }
+.owner { background:var(--ownerBg); color:var(--ownerInk); }
+.owner > div { max-width:1240px; margin:auto; padding:44px 24px; }
+.owner .row.head { flex-wrap:wrap; }
+.owner h2 { font-size:26px; margin-bottom:6px; }
+.owner .head p { max-width:60ch; }
+#owner { margin-top:32px; display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:48px; align-items:start; }
+#owner .line { border-color:color-mix(in srgb, currentColor 30%, transparent); }
+#rates { columns:2; column-gap:36px; }
+#rates fieldset { margin:0 0 22px; break-inside:avoid; }
+.rate { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:5px 0; }
+.rate .num { font-size:14px; }
+.rate .num input { width:76px; padding:6px 8px; }
+#reset { margin-top:18px; }
+:focus-visible, .choices input:focus-visible + span { outline:3px solid var(--focus); outline-offset:2px; }
+@media (max-width:900px) { #owner { grid-template-columns:minmax(0,1fr); gap:28px; } }
+@media (max-width:560px) { .owner > div { padding:32px 18px; } #rates { columns:1; } }
+
+.wrap { max-width:1000px; margin:auto; padding:20px 24px 56px; }
+.brand { font-size:15px; }
+.brand b { font-family:var(--display); font-size:18px; }
+.say { font:700 clamp(25px,4vw,42px)/1.5 var(--display); margin:34px 0 28px; text-wrap:pretty; }
+.say .stay { white-space:nowrap; }
+.say select { appearance:none; -webkit-appearance:none; border:0; background:#fff; border-radius:14px; padding:2px 40px 2px 14px; line-height:1.3; cursor:pointer; color:var(--accent); max-width:100%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e02f55' stroke-width='2.4'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 13px center; background-size:16px; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+#plan .room { transition:fill .15s; }
+#plan [data-k]:hover .room { fill:#eef1ff; }
+#plan [aria-pressed=false]:hover .room { fill:#ffe27a; }
+#plan [data-k]:focus-visible { outline:none; }
+#plan [data-k]:focus-visible > :first-child { stroke:var(--focus); }
+.tip { margin:12px 0 0; }
+#notice { background:#fff; border-radius:12px; padding:12px 16px; margin-top:12px; }
+.pay { background:#fff; }
+.pay > div { max-width:1000px; margin:auto; padding:48px 24px; }
+h2 { font-size:27px; line-height:1.2; }
+.freq .choices { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.freq legend { font-size:27px; }
+.freq .choices span { height:100%; padding:18px; border:2px solid var(--line); border-radius:18px; }
+.freq .choices span b { display:block; font:700 34px/1.2 var(--display); }
+.freq .choices span i { display:block; font-style:normal; font-size:14px; min-height:21px; }
+.extras { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px 24px; margin-top:12px; }
+.cols { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; margin-top:44px; align-items:start; }
+.tasks { margin:14px 0 0; padding:0; list-style:none; }
+.tasks li { padding:9px 0 9px 32px; border-top:1px solid var(--line); position:relative; }
+.tasks li::before { content:""; position:absolute; left:4px; top:14px; width:14px; height:7px; border:solid var(--focus); border-width:0 0 3px 3px; transform:rotate(-45deg); }
+.total { font-size:60px; }
+#visit { margin-bottom:14px; }
+#groups { margin-bottom:8px; }
+#days { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; margin:10px 0 22px; }
+#days label { position:relative; margin:0; }
+#days input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+#days span { display:block; text-align:center; font-weight:400; font-size:14px; line-height:1.3; padding:8px 2px; border:1px solid var(--edge); border-radius:12px; }
+#days b { display:block; font-size:18px; }
+#days input:checked + span { background:var(--accent); color:#fff; }
+#days input:focus-visible + span { outline:3px solid var(--focus); }
+.bar { position:sticky; bottom:0; z-index:2; background:var(--accent); color:#fff; padding:10px 18px; }
+.bar > div { max-width:952px; margin:auto; }
+.bar b { font:700 24px var(--display); }
+.bar a { background:#fff; color:var(--accent); text-decoration:none; font-weight:700; padding:10px 18px; border-radius:12px; }
+@media (max-width:760px) {
+  .wrap { padding:16px 16px 36px; } .pay > div { padding:36px 16px; }
+  .say { margin:24px 0 20px; line-height:1.6; }
+  .freq .choices, .extras { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .freq .choices span { padding:14px; } .freq .choices span b { font-size:28px; }
+  .cols { grid-template-columns:minmax(0,1fr); gap:40px; }
+}
+@media (max-width:420px) { .extras { grid-template-columns:minmax(0,1fr); } }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="row brand"><b>Sample Cleaning Co.</b><span>Demo with sample prices</span></div>
+  <h1 class="sr">Home cleaning price</h1>
+  <p class="say" id="say"></p>
+  <div id="plan"></div>
+  <p class="tip">Tap a room to skip it. Tap the oven or the fridge to have it cleaned inside.</p>
+  <p id="notice" role="status"></p>
+</header>
+<main class="pay"><div>
+  <div id="freq"></div>
+  <h2 style="margin-top:40px">Anything extra?</h2>
+  <div class="extras" id="extras"></div>
+  <div class="cols">
+    <section><h2>What we do</h2><ul class="tasks" id="tasks"></ul></section>
+    <section id="estimate">
+      <h2>Your price per visit</h2>
+      <p id="error" class="msg" role="alert"></p>
+      <div id="result"><div class="total" data-total aria-live="polite"></div><p id="visit"></p><div id="groups"></div><p class="small">Before tax. You pay this price unless the home differs from what you entered.</p></div>
+      <h2 style="margin:32px 0 0">Pick a first day</h2>
+      <div id="days" role="radiogroup" aria-label="First day"></div>
+      <form id="form" novalidate>
+  <label>Name<input class="text" name="name" autocomplete="name"></label>
+  <label>Email or phone<input class="text" id="contact" name="contact" aria-describedby="contactErr"></label>
+  <p id="contactErr" class="msg" role="alert"></p>
+  <label>ZIP code<input class="text" name="zip" autocomplete="postal-code" inputmode="numeric"></label>
+  <button class="primary" id="send">Request this visit</button>
+</form>
+<div id="sent" tabindex="-1" hidden>
+  <strong>This is a demo, so nothing was sent.</strong> The business would get this email:
+  <pre id="mail"></pre>
+</div>
+
+    </section>
+  </div>
+</div></main>
+<section class="owner" aria-label="Owner view">
+  <div>
+    <div class="row head">
+      <div><h2>For the business owner</h2><p>Change the minutes, wages and discounts. The price is built from cleaning time, so you see your margin on every visit. Customers do not see this part.</p></div>
+      <button class="plain" id="ownerBtn" aria-expanded="false" aria-controls="owner">Open owner view</button>
+    </div>
+    <div id="owner" hidden>
+      <div><div id="rates"></div><button class="plain" id="reset">Restore sample prices</button></div>
+      <div><h2>Behind this quote</h2><div id="takeoff"></div><div id="more"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="bar"><div class="row"><span><b data-total></b> per visit</span><a href="#estimate">See the price</a></div></div>
+<script>
+// Shared price engine. Knows nothing about fences or rooms: it only adds up a bill.
+(function (root) {
+  const defaults = list => Object.fromEntries(list.map(f => [f.key, f.value]));
+  const round = (n, step) => Math.round(n / step) * step;
+
+  // Low and high ends of the range the customer sees.
+  const LOW = 0.95, HIGH = 1.1;
+
+  // compute() returns { items, markup, perUnit } plus, if needed, a discount { label, percent } and a minimum price.
+  function quote(calc, values, rates) {
+    const res = calc.compute(values, rates);
+    if (res.error) return res;
+    const k = 1 + res.markup / 100;
+    const cost = res.items.reduce((s, i) => s + i.total, 0);
+    const groups = [];
+    for (const it of res.items) {
+      let g = groups.find(x => x.label === it.group);
+      if (!g) groups.push(g = { label: it.group, total: 0 });
+      g.total += it.total * k;
+    }
+    let price = cost * k;
+    if (res.discount && res.discount.percent > 0) {
+      const off = price * res.discount.percent / 100;
+      groups.push({ label: res.discount.label, total: -off });
+      price -= off;
+    }
+    if (res.minimum && price < res.minimum) {
+      groups.push({ label: 'Minimum visit charge', total: res.minimum - price });
+      price = res.minimum;
+    }
+    return {
+      items: res.items, groups, cost, price, margin: price - cost,
+      low: round(price * LOW, 50), high: round(price * HIGH, 50),
+      perUnit: res.perUnit && { value: price / res.perUnit.qty, label: res.perUnit.label },
+    };
+  }
+
+  // Number typed by a person: keep it inside the field's limits.
+  function clamp(raw, f) {
+    const n = parseFloat(String(raw).replace(',', '.'));
+    if (!Number.isFinite(n)) return null;
+    return Math.min(f.max ?? Infinity, Math.max(f.min ?? 0, n));
+  }
+
+  const money = n => (Math.round(n) < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
+  const api = { defaults, quote, clamp, money };
+  if (typeof module !== 'undefined') module.exports = api; else root.ENGINE = api;
+})(this);
+</script>
+<script>
+// Home cleaning calculator: the price comes from cleaning minutes, room by room.
+(function (root) {
+  const KIND = {
+    standard: { label: 'standard clean', times: 1 },
+    deep: { label: 'deep clean', times: 1.7 },
+    moveout: { label: 'move-out clean', times: 2.1 },
+  };
+  const FREQ = { once: 'just once', monthly: 'every month', biweekly: 'every two weeks', weekly: 'every week' };
+  const ROOMS = { small: 0.85, average: 1, large: 1.25 };
+  const EXTRAS = { oven: 'Inside the oven', fridge: 'Inside the fridge', windows: 'Windows from inside', cabinets: 'Inside kitchen cabinets', laundry: 'Laundry, wash and fold' };
+
+  const start = { bedrooms: 2, bathrooms: 1, size: 'average', kind: 'standard', freq: 'biweekly', pets: false, skip: [], extras: [] };
+
+  // Sample prices only. Each cleaning company replaces them with its own.
+  const rates = [
+    { group: 'Minutes for a standard clean', key: 'bedroom', label: 'Bedroom', unit: 'min', value: 20 },
+    { group: 'Minutes for a standard clean', key: 'bathroom', label: 'Bathroom', unit: 'min', value: 30 },
+    { group: 'Minutes for a standard clean', key: 'kitchen', label: 'Kitchen', unit: 'min', value: 40 },
+    { group: 'Minutes for a standard clean', key: 'living', label: 'Living room', unit: 'min', value: 30 },
+    { group: 'Minutes for a standard clean', key: 'hall', label: 'Hall', unit: 'min', value: 10 },
+    { group: 'Minutes for extras', key: 'oven', label: 'Oven', unit: 'min', value: 30 },
+    { group: 'Minutes for extras', key: 'fridge', label: 'Fridge', unit: 'min', value: 25 },
+    { group: 'Minutes for extras', key: 'windows', label: 'Windows, each room', unit: 'min', value: 8 },
+    { group: 'Minutes for extras', key: 'cabinets', label: 'Cabinets', unit: 'min', value: 40 },
+    { group: 'Minutes for extras', key: 'laundry', label: 'Laundry', unit: 'min', value: 35 },
+    { group: 'Minutes for extras', key: 'pets', label: 'Pet hair, extra time', unit: '%', value: 15 },
+    { group: 'Costs and margin', key: 'hour', label: 'Cleaner, with taxes', unit: 'per hour', value: 24 },
+    { group: 'Costs and margin', key: 'supplies', label: 'Supplies', unit: 'per visit', value: 9 },
+    { group: 'Costs and margin', key: 'travel', label: 'Travel', unit: 'per visit', value: 14 },
+    { group: 'Costs and margin', key: 'markup', label: 'Markup', unit: '%', value: 45 },
+    { group: 'Costs and margin', key: 'minimum', label: 'Minimum visit', unit: '$', value: 85 },
+    { group: 'Regular visit discount', key: 'weekly', label: 'Every week', unit: '%', value: 20, max: 90 },
+    { group: 'Regular visit discount', key: 'biweekly', label: 'Every two weeks', unit: '%', value: 15, max: 90 },
+    { group: 'Regular visit discount', key: 'monthly', label: 'Every month', unit: '%', value: 8, max: 90 },
+  ];
+
+  function rooms(v) {
+    const list = [{ id: 'living', type: 'living', name: 'Living room' }, { id: 'kitchen', type: 'kitchen', name: 'Kitchen' }];
+    for (let i = 1; i <= Math.max(v.bedrooms, v.bathrooms); i++) {
+      if (i <= v.bedrooms) list.push({ id: 'bedroom' + i, type: 'bedroom', name: v.bedrooms > 1 ? 'Bedroom ' + i : 'Bedroom' });
+      if (i <= v.bathrooms) list.push({ id: 'bathroom' + i, type: 'bathroom', name: v.bathrooms > 1 ? 'Bath ' + i : 'Bath' });
+    }
+    list.push({ id: 'hall', type: 'hall', name: 'Hall' });
+    return list.map(r => ({ ...r, on: !v.skip.includes(r.id) }));
+  }
+
+  function normalize(v0) {
+    const v = { ...v0 }, notes = [];
+    if (v.kind === 'moveout' && v.freq !== 'once') { v.freq = 'once'; notes.push('A move-out clean is a single visit, so it is set to just once.'); }
+    // Kitchen extras need the kitchen.
+    if (v.skip.includes('kitchen')) {
+      const kept = v.extras.filter(x => !['oven', 'fridge', 'cabinets'].includes(x));
+      if (kept.length < v.extras.length) { v.extras = kept; notes.push('The kitchen is skipped, so its extras were removed.'); }
+    }
+    return { values: v, notice: notes.join(' ') };
+  }
+
+  function compute(v, r) {
+    const active = rooms(v).filter(x => x.on), items = [];
+    if (!active.length) return { error: 'Every room is skipped. Tap at least one room to clean.' };
+    const pace = KIND[v.kind].times * ROOMS[v.size] * (v.pets ? 1 + r.pets / 100 : 1);
+    let minutes = 0;
+    const time = (group, label, min) => {
+      if (min <= 0) return;
+      minutes += min;
+      items.push({ group, label, qty: Math.round(min), unit: 'min', total: min / 60 * r.hour });
+    };
+    for (const [type, group, label] of [['kitchen', 'Kitchen', 'Kitchen'], ['bathroom', 'Bathrooms', 'Bathrooms'], ['bedroom', 'Bedrooms', 'Bedrooms'], ['living', 'Living room and hall', 'Living room'], ['hall', 'Living room and hall', 'Hall']])
+      time(group, label, active.filter(x => x.type === type).length * r[type] * pace);
+    for (const x of v.extras) time('Extras', EXTRAS[x], x === 'windows' ? r.windows * active.filter(a => a.type !== 'hall').length : r[x]);
+    items.push({ group: 'Travel and supplies', label: 'Travel', qty: 1, unit: 'visit', total: r.travel }, { group: 'Travel and supplies', label: 'Supplies', qty: 1, unit: 'visit', total: r.supplies });
+    return {
+      items, markup: r.markup, minimum: r.minimum,
+      discount: v.freq !== 'once' && { label: `Discount, ${FREQ[v.freq]}`, percent: r[v.freq] },
+    };
+  }
+
+  // How long the visit takes and how many people come.
+  function visit(q) {
+    const minutes = q.items.filter(i => i.unit === 'min').reduce((s, i) => s + i.qty, 0);
+    const crew = minutes <= 180 ? 1 : minutes <= 480 ? 2 : 3;
+    return { minutes, crew, hours: Math.max(0.5, Math.round(minutes / crew / 30) / 2) };
+  }
+
+  const TASKS = {
+    standard: ['Dust every surface you can reach', 'Vacuum and mop the floors', 'Scrub the toilet, sink, tub and shower', 'Wipe the counters, stove top and sink', 'Make the beds and empty the bins'],
+    deep: ['Everything in a standard clean', 'Baseboards, doors and light switches', 'Limescale on tiles, taps and glass', 'Behind and under light furniture', 'Vents, blinds and lamp shades'],
+    moveout: ['Everything in a deep clean', 'Inside empty closets and drawers', 'Marks on the walls', 'Behind the fridge and the stove', 'Rooms ready for a landlord inspection'],
+  };
+
+  function summary(v) {
+    const pl = (n, s) => `${n} ${s}${n === 1 ? '' : 's'}`, off = rooms(v).filter(r => !r.on).map(r => r.name);
+    return [`${pl(v.bedrooms, 'bedroom')}, ${pl(v.bathrooms, 'bathroom')}, ${v.size} rooms${v.pets ? ', pets at home' : ''}`,
+      `${KIND[v.kind].label[0].toUpperCase()}${KIND[v.kind].label.slice(1)}, ${FREQ[v.freq]}`,
+      `Skip: ${off.join(', ') || 'nothing'}`, `Extras: ${v.extras.map(x => EXTRAS[x]).join(', ') || 'none'}`];
+  }
+
+  // Floor plan. Rooms go into rows of equal width, larger rooms get more space.
+  const WEIGHT = { living: 3.4, kitchen: 2.8, bedroom: 2.4, bathroom: 1.5 };
+  function plan(v, narrow) {
+    const list = rooms(v).filter(r => r.type !== 'hall'), total = list.reduce((s, r) => s + WEIGHT[r.type], 0);
+    const count = Math.max(2, Math.ceil(total / (narrow ? 6.4 : 11.5)));
+    const rows = Array.from({ length: count }, () => ({ w: 0, rooms: [] }));
+    for (const r of [...list].sort((a, b) => WEIGHT[b.type] - WEIGHT[a.type])) {
+      const row = rows.reduce((a, b) => b.w < a.w - 1e-9 ? b : a);
+      row.rooms.push(r); row.w += WEIGHT[r.type];
+    }
+    const W = narrow ? 360 : 860, RH = narrow ? 128 : 176, HALL = narrow ? 44 : 52, P = 8;
+    const out = [];
+    let y = P;
+    rows.forEach((row, i) => {
+      let x = P;
+      for (const r of row.rooms) { const w = WEIGHT[r.type] / row.w * (W - 2 * P); out.push({ ...r, x, y, w, h: RH, top: i === 0, bottom: i === count - 1 }); x += w; }
+      y += RH;
+      if (i === 0) { out.push({ ...rooms(v).find(r => r.type === 'hall'), x: P, y, w: W - 2 * P, h: HALL }); y += HALL; }
+    });
+    return { W, H: y + P, rooms: out };
+  }
+
+  function draw(v, narrow = false) {
+    const p = plan(v, narrow), I = '#2136a8', L = '#c3cbf2', PINK = '#ff5c7a';
+    const f = n => n.toFixed(1), has = x => v.extras.includes(x);
+    const rect = (x, y, w, h, fill, more = '') => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${fill}" ${more}/>`;
+    const furniture = r => {
+      const { x, y, w, h } = r, m = 12, by = y + h - m; // furniture stands on the lower wall, names stay on top
+      if (r.type === 'bedroom') {
+        const bw = Math.min(w - 2 * m, 92), bh = h * .5, bx = x + (w - bw) / 2;
+        return rect(bx, by - bh, bw, bh, L, 'rx="7"') + rect(bx + 6, by - bh + 6, bw / 2 - 9, 15, '#fff', 'rx="4"') + rect(bx + bw / 2 + 3, by - bh + 6, bw / 2 - 9, 15, '#fff', 'rx="4"') + rect(bx, by - bh * .55, bw, bh * .55, I, 'rx="7" opacity=".8"');
+      }
+      if (r.type === 'bathroom') {
+        const tw = Math.min(w - 2 * m, 74);
+        return rect(x + (w - tw) / 2, by - 34, tw, 34, L, 'rx="12"') + rect(x + (w - tw) / 2 + 6, by - 28, tw - 12, 22, '#fff', 'rx="9"') + `<circle cx="${f(x + w / 2)}" cy="${f(by - 52)}" r="9" fill="${L}"/><circle cx="${f(x + w / 2)}" cy="${f(by - 52)}" r="4.5" fill="#fff"/>`;
+      }
+      if (r.type === 'living') {
+        const sw = Math.min(w - 2 * m, 150), sx = x + (w - sw) / 2;
+        return `<ellipse cx="${f(x + w / 2)}" cy="${f(by - 26)}" rx="${f(sw * .52)}" ry="26" fill="#fff3bf"/>` + rect(sx, by - 60, sw, 38, I, 'rx="10" opacity=".8"') + rect(sx + 10, by - 48, sw / 2 - 13, 28, L, 'rx="6"') + rect(sx + sw / 2 + 3, by - 48, sw / 2 - 13, 28, L, 'rx="6"');
+      }
+      if (r.type === 'kitchen') return rect(x + m, by - 46, w - 2 * m, 46, has('cabinets') ? PINK : L, 'rx="5"');
+      return '';
+    };
+    const button = (k, name, on, inner) => `<g data-k="${k}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${name}">${inner}</g>`;
+    let s = '', glass = '';
+    for (const r of p.rooms) {
+      const { x, y, w, h } = r, size = narrow ? 14 : 16;
+      s += button(r.id, r.name, r.on, rect(x, y, w, h, r.on ? '#fff' : 'url(#skip)', `stroke="${I}" stroke-width="5" class="room"`)
+        + `<text x="${f(x + 13)}" y="${f(y + (r.type === 'hall' ? h / 2 + 5 : 28))}" font-size="${size}" font-weight="700" fill="${I}">${r.name}</text>`
+        + (r.on ? furniture(r) : `<text x="${r.type === 'hall' ? f(x + 64) : f(x + 13)}" y="${f(r.type === 'hall' ? y + h / 2 + 5 : y + 48)}" font-size="${size - 1}" fill="${I}">Skipped</text>`));
+      if (r.type === 'kitchen' && r.on) {
+        const cy = y + h - 12 - 46, uw = Math.min(46, (w - 34) / 2);
+        s += button('x-oven', 'Clean inside the oven', has('oven'), rect(x + 17, cy + 4, uw - 4, 38, has('oven') ? PINK : '#fff', `rx="4" stroke="${I}" stroke-width="2"`) + rect(x + 23, cy + 18, uw - 16, 16, 'none', `rx="2" stroke="${I}" stroke-width="2"`) + `<path d="M${f(x + 23)} ${f(cy + 11)}h${f(uw - 16)}" stroke="${I}" stroke-width="2"/>`)
+          + button('x-fridge', 'Clean inside the fridge', has('fridge'), rect(x + w - 15 - uw, cy - 22, uw - 2, 64, has('fridge') ? PINK : '#fff', `rx="5" stroke="${I}" stroke-width="2"`) + `<path d="M${f(x + w - 15 - uw)} ${f(cy)}h${f(uw - 2)}M${f(x + w - 9 - uw)} ${f(cy - 14)}v8m0 14v14" stroke="${I}" stroke-width="2"/>`);
+      }
+      if (r.top || r.bottom) {
+        const gy = r.top ? y : y + h, gw = Math.min(w * .45, 90);
+        glass += rect(x + w / 2 - gw / 2, gy - 4, gw, 8, has('windows') && r.on ? PINK : '#fff', `stroke="${I}" stroke-width="2"`);
+      }
+    }
+    return `<svg viewBox="0 0 ${p.W} ${p.H}" role="group" aria-label="Floor plan. Tap a room to skip it or bring it back.">
+      <defs><pattern id="skip" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#ffe27a"/><rect width="5" height="12" fill="#f3c62e"/></pattern></defs>${s}${glass}</svg>`;
+  }
+
+  const shown = q => '$' + Math.round(q.price).toLocaleString('en-US');
+  const calc = { id: 'cleaning', subject: 'New cleaning request', start, rates, normalize, compute, summary, shown, rooms, plan, draw, visit, KIND, FREQ, EXTRAS, TASKS };
+  if (typeof module !== 'undefined') module.exports = calc; else root.CALC = calc;
+})(this);
+</script>
+<script>
+// Parts every calculator shares: state, small controls, owner view, lead form. No layout here.
+const KIT = (() => {
+  const { defaults, quote, clamp, money } = ENGINE;
+  const $ = id => document.getElementById(id);
+  const el = (tag, props = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) k in n ? n[k] = v : n.setAttribute(k, v);
+    n.append(...kids);
+    return n;
+  };
+  const line = (a, b) => el('div', { className: 'line' }, el('span', { textContent: a }), el('span', { textContent: b }));
+
+  // Redraw an SVG without losing keyboard focus. Clickable parts carry data-k.
+  function redraw(box, svg) {
+    const k = box.contains(document.activeElement) && document.activeElement.dataset.k;
+    box.innerHTML = svg;
+    if (k) box.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true });
+  }
+  function onPick(box, fn) {
+    box.addEventListener('click', e => { const t = e.target.closest('[data-k]'); if (t) fn(t.dataset.k); });
+    box.addEventListener('keydown', e => {
+      const t = e.target.closest('[data-k]');
+      if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); fn(t.dataset.k); }
+    });
+  }
+
+  function app(calc, render) {
+    const painters = [];
+    const a = { values: structuredClone(calc.start), rates: defaults(calc.rates), last: null, extra: () => [] };
+    a.price = (patch = {}) => quote(calc, calc.normalize({ ...a.values, ...patch }).values, a.rates);
+    a.say = text => { $('notice').textContent = text || ''; };
+    a.set = patch => { const r = calc.normalize({ ...a.values, ...patch }); a.values = r.values; a.say(r.notice); a.paint(); };
+    a.onPaint = fn => painters.push(fn);
+
+    a.range = (key, label, unit, min, max, hint) => {
+      const f = { min, max };
+      const num = el('input', { type: 'number', id: key, min, max, inputMode: 'numeric' });
+      const bar = el('input', { type: 'range', min, max, step: 1, 'aria-label': label });
+      bar.oninput = () => a.set({ [key]: +bar.value });
+      num.oninput = () => { const n = parseFloat(num.value); if (n >= min && n <= max) a.set({ [key]: n }); };
+      num.onchange = () => { a.set({ [key]: clamp(num.value, f) ?? a.values[key] }); num.value = a.values[key]; };
+      a.onPaint(() => { bar.value = a.values[key]; if (document.activeElement !== num) num.value = a.values[key]; });
+      return el('div', { className: 'field' }, el('div', { className: 'row' }, el('label', { htmlFor: key, textContent: label }), el('span', { className: 'num' }, num, unit)), bar,
+        el('p', { className: 'hint', textContent: `${min} to ${max} ${unit}. ${hint || ''}` }));
+    };
+    // options(values) -> [{ value, label, html?, disabled? }]
+    a.choice = (key, label, options) => {
+      const box = el('div', { className: 'choices' });
+      const parts = options(a.values).map(o => {
+        const input = el('input', { type: 'radio', name: key, value: o.value }), face = el('span');
+        input.onchange = () => a.set({ [key]: o.value });
+        box.append(el('label', {}, input, face));
+        return { input, face };
+      });
+      a.onPaint(() => options(a.values).forEach((o, i) => {
+        parts[i].input.disabled = !!o.disabled; parts[i].input.checked = a.values[key] === o.value;
+        if (o.html) parts[i].face.innerHTML = o.html; else parts[i].face.textContent = o.label;
+      }));
+      return el('fieldset', { className: 'field ' + key }, el('legend', { textContent: label }), box);
+    };
+    // get() -> { value, min, max }
+    a.stepper = (label, get, put, note) => {
+      const out = el('output');
+      const less = el('button', { type: 'button', textContent: '−', 'aria-label': 'Fewer: ' + label });
+      const more = el('button', { type: 'button', textContent: '+', 'aria-label': 'More: ' + label });
+      less.onclick = () => put(get().value - 1);
+      more.onclick = () => put(get().value + 1);
+      a.onPaint(() => { const s = get(); out.textContent = s.value; less.disabled = s.value <= s.min; more.disabled = s.value >= s.max; });
+      const name = el('span', { className: 'name', textContent: label });
+      if (note) name.append(el('small', { textContent: note }));
+      return el('div', { className: 'row step' }, name, el('div', { className: 'stepper' }, less, out, more));
+    };
+    a.toggle = (label, get, put) => {
+      const input = el('input', { type: 'checkbox' }), text = el('span', { textContent: label });
+      input.onchange = () => put(input.checked);
+      a.onPaint(() => { input.checked = get(); });
+      return el('label', { className: 'check' }, input, text);
+    };
+
+    a.paint = () => {
+      const q = a.last = quote(calc, a.values, a.rates), bad = !!q.error;
+      painters.forEach(p => p(q));
+      render(a.values, q);
+      $('error').textContent = q.error || '';
+      $('result').hidden = bad;
+      $('send').disabled = bad;
+      const shown = bad ? 'Check the form' : calc.shown(q);
+      document.querySelectorAll('[data-total]').forEach(n => { n.textContent = shown; });
+      if (bad) return;
+      $('groups').replaceChildren(...q.groups.map(g => line(g.label, money(g.total))));
+      $('takeoff').replaceChildren(...q.items.map(i => line(`${i.label}: ${i.qty} ${i.unit}`, money(i.total))),
+        line('Your cost', money(q.cost)), line('Your margin', money(q.margin)), line('Price', money(q.price)));
+    };
+
+    function buildRates() {
+      const groups = [...new Set(calc.rates.map(r => r.group))];
+      $('rates').replaceChildren(...groups.map(g => el('fieldset', {}, el('legend', { textContent: g }), ...calc.rates.filter(r => r.group === g).map(r => {
+        const input = el('input', { type: 'number', min: 0, step: 'any', value: a.rates[r.key] });
+        input.oninput = () => { const n = clamp(input.value, { min: 0, max: r.max ?? 100000 }); if (n !== null) { a.rates[r.key] = n; a.paint(); } };
+        input.onchange = () => { input.value = a.rates[r.key]; };
+        return el('label', { className: 'rate' }, el('span', { textContent: r.label }), el('span', { className: 'num' }, input, r.unit));
+      }))));
+    }
+    buildRates();
+    $('ownerBtn').onclick = () => {
+      const open = $('owner').hidden;
+      $('owner').hidden = !open;
+      $('ownerBtn').setAttribute('aria-expanded', open);
+      $('ownerBtn').textContent = open ? 'Close owner view' : 'Open owner view';
+    };
+    $('reset').onclick = () => { a.rates = defaults(calc.rates); buildRates(); a.paint(); };
+
+    // Lead form. The demo shows the email instead of sending it.
+    $('form').onsubmit = e => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(e.target)), contact = d.contact.trim();
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || contact.replace(/\D/g, '').length >= 7;
+      $('contactErr').textContent = ok ? '' : 'Enter an email address or a phone number.';
+      if (!ok) return $('contact').focus();
+      if (a.last.error) return;
+      $('mail').textContent = [`Subject: ${calc.subject}`, '', `Name: ${d.name.trim() || 'not given'}`, `Contact: ${contact}`, `ZIP code: ${d.zip.trim() || 'not given'}`, '',
+        ...calc.summary(a.values), ...a.extra(), '', `Shown to customer: ${calc.shown(a.last)}`, `Calculated price: ${money(a.last.price)}`, `Your cost: ${money(a.last.cost)}`].join('\n');
+      $('sent').hidden = false;
+      $('sent').focus();
+    };
+    return a;
+  }
+  return { $, el, line, redraw, onPick, app, money };
+})();
+</script>
+<script>
+{
+  const { $, el, redraw, onPick, money } = KIT, C = CALC;
+  const narrow = matchMedia('(max-width:620px)');
+  const a = KIT.app(C, (v, q) => {
+    redraw($('plan'), C.draw(v, narrow.matches));
+    $('tasks').replaceChildren(...C.TASKS[v.kind].map(t => el('li', { textContent: t })));
+    if (q.error) return;
+    const t = C.visit(q);
+    $('visit').textContent = `About ${t.hours} ${t.hours === 1 ? 'hour' : 'hours'} with ${t.crew === 1 ? 'one cleaner' : t.crew + ' cleaners'}`;
+  });
+  narrow.onchange = () => a.paint();
+
+  // The sentence is the form.
+  const pick = (key, label, options) => {
+    const s = el('select', { id: key, 'aria-label': label }, ...options.map(([value, textContent]) => el('option', { value, textContent })));
+    s.onchange = () => a.set({ [key]: typeof a.values[key] === 'number' ? +s.value : typeof a.values[key] === 'boolean' ? s.value === 'true' : s.value });
+    a.onPaint(() => { s.value = String(a.values[key]); });
+    return s;
+  };
+  const stay = (s, mark) => el('span', { className: 'stay' }, s, mark); // keeps the comma next to its field
+  const count = (n, s) => Array.from({ length: n }, (_, i) => [i + 1, `${i + 1} ${s}${i ? 's' : ''}`]);
+  $('say').append('My home has ', pick('bedrooms', 'Bedrooms', count(5, 'bedroom')), ' and ', stay(pick('bathrooms', 'Bathrooms', count(4, 'bathroom')), ','), ' the rooms are ',
+    pick('size', 'Room size', [['small', 'small'], ['average', 'average'], ['large', 'large']]), ' and there are ', stay(pick('pets', 'Pets', [['false', 'no pets'], ['true', 'pets']]), '.'), ' I need a ',
+    stay(pick('kind', 'Type of clean', Object.entries(C.KIND).map(([k, x]) => [k, x.label])), '.'));
+
+  const toggle = (list, id) => list.includes(id) ? list.filter(x => x !== id) : [...list, id];
+  const extra = x => a.set({ extras: toggle(a.values.extras, x), skip: ['oven', 'fridge', 'cabinets'].includes(x) ? a.values.skip.filter(r => r !== 'kitchen') : a.values.skip });
+  onPick($('plan'), k => k.startsWith('x-') ? extra(k.slice(2)) : a.set({ skip: toggle(a.values.skip, k) }));
+
+  // Every rhythm shows its own price, so nobody has to click through them.
+  $('freq').append(a.choice('freq', 'How often should we come?', v => Object.entries(C.FREQ).map(([value, label]) => {
+    const disabled = v.kind === 'moveout' && value !== 'once', q = a.price({ freq: value }), full = a.price({ freq: 'once' });
+    const save = q.error || disabled ? 0 : full.price - q.price;
+    return { value, disabled, html: `${label[0].toUpperCase()}${label.slice(1)}<b>${q.error || disabled ? '–' : C.shown(q)}</b><i>${save >= 1 ? `Save ${money(save)} a visit` : ''}</i>` };
+  })));
+  $('extras').append(...Object.entries(C.EXTRAS).map(([k, label]) => a.toggle(label, () => a.values.extras.includes(k), () => extra(k))));
+
+  // The next six working days, Sundays off.
+  const days = [], d = new Date();
+  while (days.length < 6) { d.setDate(d.getDate() + 1); if (d.getDay()) days.push(new Date(d)); }
+  const name = (x, o) => x.toLocaleDateString('en-US', o);
+  let day = days[0];
+  $('days').append(...days.map((x, i) => {
+    const input = el('input', { type: 'radio', name: 'day', value: i, checked: !i, 'aria-label': name(x, { weekday: 'long', month: 'long', day: 'numeric' }) });
+    input.onchange = () => { day = x; };
+    return el('label', {}, input, el('span', {}, name(x, { weekday: 'short' }), el('b', { textContent: x.getDate() }), name(x, { month: 'short' })));
+  }));
+  a.extra = () => [`First day: ${name(day, { weekday: 'long', month: 'long', day: 'numeric' })}`];
+  a.paint();
+}
+</script>
+</body>
+</html>
