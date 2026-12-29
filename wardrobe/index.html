@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote calculator</title>
+<style>
+:root { --art:clamp(190px,27vw,330px); --ink:#1b211e; --soft:#59635d; --paper:#fff; --page:#eef2ea; --line:#d3dacf; --accent:#2c5a37; --accent-dark:#21472b; --scene:#dcebf0; color-scheme:light; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--page); color:var(--ink); font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif; }
+header { background:var(--scene); }
+.top { max-width:1120px; margin:auto; padding:18px 24px 0; }
+.top .row span { font-size:14px; }
+#biz { font-weight:700; font-size:16px !important; }
+h1 { font-size:clamp(30px,5vw,46px); line-height:1.1; letter-spacing:-.02em; margin:26px 0 6px; text-wrap:balance; }
+.top p { margin:0 0 6px; }
+#art { position:relative; overflow:hidden; }
+#art svg { overflow:visible; display:block; width:100%; height:var(--art); }
+#viewBtn { white-space:nowrap; background:var(--paper); border:1px solid var(--ink); padding:9px 16px; }
+.notice { font-weight:600; margin:0; }
+.notice:not(:empty) { margin:-8px 0 22px; }
+main { max-width:1120px; margin:auto; padding:32px 24px 48px; display:grid; grid-template-columns:minmax(0,1fr) 400px; gap:48px; align-items:start; }
+h2 { font-size:20px; margin:0 0 12px; }
+.row { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.field { border:0; padding:0 0 22px; margin:0 0 22px; border-bottom:1px solid var(--line); min-width:0; }
+.field > .row label, legend, .name { font-weight:600; padding:0; }
+.name small { display:block; font-weight:400; color:var(--soft); }
+.hint { margin:4px 0 0; font-size:14px; color:var(--soft); }
+.num { display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
+input[type=number], .text { font:inherit; color:inherit; background:var(--paper); border:1px solid #95a096; border-radius:6px; padding:9px 11px; }
+input[type=number] { width:92px; text-align:right; font-variant-numeric:tabular-nums; }
+input[type=range] { width:100%; height:32px; margin:8px 0 0; accent-color:var(--accent); }
+.choices { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.choices label { position:relative; }
+.choices input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+.choices span { display:block; padding:10px 15px; border:1px solid #95a096; border-radius:6px; background:var(--paper); }
+.choices input:checked + span { background:var(--accent); border-color:var(--accent); color:#fff; }
+.choices input:disabled + span { color:#7b857e; background:transparent; border-style:dashed; }
+.choices input:disabled { cursor:not-allowed; }
+.stepper { display:flex; align-items:center; }
+.stepper output { width:44px; text-align:center; font-weight:600; font-variant-numeric:tabular-nums; }
+button { font:inherit; color:inherit; cursor:pointer; border-radius:6px; }
+.stepper button { width:44px; height:44px; font-size:20px; border:1px solid #95a096; background:var(--paper); }
+button:disabled { opacity:.4; cursor:not-allowed; }
+.check { display:flex; align-items:center; gap:12px; font-weight:600; border:0; cursor:pointer; }
+.check input { width:22px; height:22px; accent-color:var(--accent); }
+.msg { color:#9b2c16; font-weight:600; margin:0; }
+.msg:not(:empty) { margin:0 0 16px; }
+aside { background:var(--paper); border-radius:10px; padding:26px; position:sticky; top:20px; }
+#total { font-size:34px; line-height:1.15; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+#per { margin:2px 0 14px; color:var(--soft); }
+.line { display:flex; justify-content:space-between; gap:16px; padding:7px 0; border-top:1px solid var(--line); font-variant-numeric:tabular-nums; }
+.small { font-size:14px; color:var(--soft); margin:10px 0 0; }
+form { margin-top:24px; }
+form label { display:block; font-weight:600; margin-bottom:12px; }
+.text { display:block; width:100%; margin-top:4px; font-weight:400; }
+.primary { width:100%; padding:13px; background:var(--accent); color:#fff; border:0; font-weight:600; }
+.primary:hover:enabled { background:var(--accent-dark); }
+.plain { background:none; border:1px solid var(--ink); padding:10px 16px; }
+#sent { margin-top:18px; }
+#sent pre { white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.5 ui-monospace,Consolas,monospace; background:var(--page); padding:14px; border-radius:6px; margin:8px 0 0; }
+.owner { background:var(--ink); color:#f1f4ee; }
+.owner > div { max-width:1120px; margin:auto; padding:36px 24px; }
+.owner .row { flex-wrap:wrap; }
+.owner p { margin:0; max-width:60ch; color:#c3ccc4; }
+.owner .plain { border-color:#c3ccc4; }
+#owner { margin-top:28px; display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:48px; align-items:start; }
+#owner .line { border-color:#465049; }
+#rates { columns:2; column-gap:32px; }
+#rates fieldset { border:0; padding:0; margin:0 0 22px; break-inside:avoid; }
+.rate { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:5px 0; }
+.rate .num { font-size:14px; color:#c3ccc4; }
+.rate .num input { width:78px; padding:6px 8px; color:var(--ink); }
+#reset { margin-top:18px; }
+:focus-visible, .choices input:focus-visible + span { outline:3px solid #d08a1d; outline-offset:2px; }
+.bar { display:none; }
+@media (max-width:900px) {
+  main, #owner { grid-template-columns:minmax(0,1fr); gap:28px; }
+  aside { position:static; }
+  .bar { display:flex; position:sticky; bottom:0; background:var(--paper); border-top:1px solid var(--line); padding:10px 20px; justify-content:space-between; align-items:center; gap:12px; font-weight:700; }
+  .bar a { background:var(--accent); color:#fff; padding:10px 16px; border-radius:6px; text-decoration:none; font-weight:600; white-space:nowrap; }
+}
+@media (max-width:560px) {
+  .top, main, .owner > div { padding-left:18px; padding-right:18px; }
+  aside { padding:20px; }
+  #total { font-size:29px; }
+  #rates { columns:1; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="row"><span id="biz"></span><span>Demo with sample prices</span></div>
+    <h1 id="title"></h1>
+    <div class="row"><p id="lead"></p><button id="viewBtn" type="button" hidden></button></div>
+  </div>
+  <div id="art"></div>
+</header>
+<main>
+  <section aria-label="Your project">
+    <p id="notice" class="notice" role="status"></p>
+    <div id="fields"></div>
+  </section>
+  <aside id="estimate">
+    <h2>Your estimate</h2>
+    <p id="error" class="msg" role="alert"></p>
+    <div id="result">
+      <div id="total" aria-live="polite"></div>
+      <p id="per"></p>
+      <div id="groups"></div>
+      <p class="small" id="note"></p>
+    </div>
+    <form id="form" novalidate>
+      <h2>Get an exact quote</h2>
+      <label>Name<input class="text" name="name" autocomplete="name"></label>
+      <label>Email or phone<input class="text" id="contact" name="contact" aria-describedby="contactErr"></label>
+      <p id="contactErr" class="msg" role="alert"></p>
+      <label>ZIP code<input class="text" name="zip" autocomplete="postal-code" inputmode="numeric"></label>
+      <button class="primary" id="send">Request my quote</button>
+    </form>
+    <div id="sent" tabindex="-1" hidden>
+      <strong>This is a demo, so nothing was sent.</strong> The business would get this email:
+      <pre id="mail"></pre>
+    </div>
+  </aside>
+</main>
+<section class="owner" aria-label="Owner view">
+  <div>
+    <div class="row">
+      <div><h2>For the business owner</h2><p>Change your prices and markup, and see the material list behind each quote. Customers do not see this part.</p></div>
+      <button class="plain" id="ownerBtn" aria-expanded="false" aria-controls="owner">Open owner view</button>
+    </div>
+    <div id="owner" hidden>
+      <div><div id="rates"></div><button class="plain" id="reset">Restore sample prices</button></div>
+      <div><h2>Material list</h2><div id="takeoff"></div></div>
+    </div>
+  </div>
+</section>
+<div class="bar"><span id="barTotal"></span><a href="#estimate">See estimate</a></div>
+<script>// Shared price engine. Knows nothing about fences: it only adds up a bill.
+(function (root) {
+  const defaults = list => Object.fromEntries(list.map(f => [f.key, f.value]));
+  const round = (n, step) => Math.round(n / step) * step;
+
+  // Low and high ends of the range the customer sees.
+  const LOW = 0.95, HIGH = 1.1;
+
+  function quote(calc, values, rates) {
+    const res = calc.compute(values, rates);
+    if (res.error) return res;
+    const k = 1 + res.markup / 100;
+    const cost = res.items.reduce((s, i) => s + i.total, 0);
+    const price = cost * k;
+    const groups = [];
+    for (const it of res.items) {
+      let g = groups.find(x => x.label === it.group);
+      if (!g) groups.push(g = { label: it.group, total: 0 });
+      g.total += it.total * k;
+    }
+    return {
+      items: res.items, groups, cost, price, margin: price - cost,
+      low: round(price * LOW, 50), high: round(price * HIGH, 50),
+      perUnit: { value: price / res.perUnit.qty, label: res.perUnit.label },
+    };
+  }
+
+  // Number typed by a person: keep it inside the field's limits.
+  function clamp(raw, f) {
+    const n = parseFloat(String(raw).replace(',', '.'));
+    if (!Number.isFinite(n)) return null;
+    return Math.min(f.max ?? Infinity, Math.max(f.min ?? 0, n));
+  }
+
+  const money = n => '$' + Math.round(n).toLocaleString('en-US');
+  const api = { defaults, quote, clamp, money };
+  if (typeof module !== 'undefined') module.exports = api; else root.ENGINE = api;
+})(this);
+</script>
+<script>// Custom wardrobe calculator. All sizes are in inches.
+(function (root) {
+  const FINISH = {
+    white: { label: 'White melamine', c: ['#fafbfa', '#bcc4c8', '#dfe4e6'] },
+    painted: { label: 'Painted MDF', c: ['#8fa79b', '#667d71', '#74897e'] },
+    oak: { label: 'Oak veneer', c: ['#d9b47f', '#ab8350', '#bf9861'] },
+    walnut: { label: 'Walnut veneer', c: ['#7b5237', '#4b2f1d', '#5d3c27'] },
+  };
+  const MAX_BAY = 36;                // widest section before shelves sag
+  const BASE = 4, BOARD = 0.75;      // plinth height, board thickness
+  const HANG = 40, DRAWER = 8, GAP = 10; // height for clothes, one drawer, smallest shelf gap
+  const MAX_DRAWERS = 5;             // per section
+  const WASTE = 1.15;
+
+  const opts = o => Object.entries(o).map(([v, x]) => ({ value: v, label: x.label }));
+  const fields = [
+    { key: 'width', type: 'range', label: 'Width', unit: 'in', min: 36, max: 192, step: 1, value: 96, hint: 'Wall to wall, or the space you want to fill.' },
+    { key: 'height', type: 'range', label: 'Height', unit: 'in', min: 72, max: 108, step: 1, value: 90, hint: 'Most ceilings are 96 in.' },
+    { key: 'depth', type: 'choice', label: 'Depth', value: 24, options: () => [{ value: 24, label: '24 in, for hanging clothes' }, { value: 16, label: '16 in, shelves only' }] },
+    { key: 'finish', type: 'choice', label: 'Finish', value: 'oak', options: () => opts(FINISH) },
+    { key: 'doors', type: 'choice', label: 'Doors', value: 'hinged', options: v => [{ value: 'open', label: 'No doors' }, { value: 'hinged', label: 'Hinged' }, { value: 'sliding', label: 'Sliding', disabled: v.depth < 24 || v.width < 48 }] },
+    { key: 'rails', type: 'stepper', label: 'Hanging rails', min: 0, max: 6, value: 2 },
+    { key: 'drawers', type: 'stepper', label: 'Drawers', note: 'Soft-close', min: 0, max: 24, value: 4 },
+    { key: 'shelves', type: 'stepper', label: 'Shelves', min: 0, max: 40, value: 7 },
+    { key: 'lights', type: 'toggle', label: 'LED lighting inside', value: false },
+    { key: 'install', type: 'toggle', label: 'Delivery and installation', value: true },
+  ];
+
+  // Sample prices only. Each workshop replaces them with its own.
+  const rates = [
+    { group: 'Boards', key: 'white', label: 'White melamine', unit: 'per sq ft', value: 3.5 },
+    { group: 'Boards', key: 'painted', label: 'Painted MDF', unit: 'per sq ft', value: 7 },
+    { group: 'Boards', key: 'oak', label: 'Oak veneer', unit: 'per sq ft', value: 8 },
+    { group: 'Boards', key: 'walnut', label: 'Walnut veneer', unit: 'per sq ft', value: 12 },
+    { group: 'Boards', key: 'back', label: 'Back panel', unit: 'per sq ft', value: 1.5 },
+    { group: 'Hardware', key: 'hinge', label: 'Soft-close hinge', unit: 'each', value: 4 },
+    { group: 'Hardware', key: 'handle', label: 'Handle', unit: 'each', value: 8 },
+    { group: 'Hardware', key: 'slideKit', label: 'Sliding door kit', unit: 'per door', value: 95 },
+    { group: 'Hardware', key: 'drawer', label: 'Drawer with slides', unit: 'each', value: 85 },
+    { group: 'Hardware', key: 'rail', label: 'Hanging rail', unit: 'each', value: 25 },
+    { group: 'Hardware', key: 'led', label: 'LED strip', unit: 'per section', value: 60 },
+    { group: 'Work and margin', key: 'hour', label: 'Workshop and fitting', unit: 'per hour', value: 65 },
+    { group: 'Work and margin', key: 'delivery', label: 'Delivery', unit: 'flat', value: 150 },
+    { group: 'Work and margin', key: 'markup', label: 'Markup', unit: '%', value: 30 },
+  ];
+
+  // Put rails, then drawers, then shelves where they really fit.
+  function layout(v) {
+    const n = Math.ceil(v.width / MAX_BAY);
+    const inner = v.height - BASE - 2 * BOARD;
+    const bays = Array.from({ length: n }, () => ({ rail: false, drawers: 0, shelves: 0 }));
+    const free = b => inner - (b.rail ? HANG : 0) - b.drawers * DRAWER;
+    // A shelf above a rail needs one gap over it; elsewhere it also needs one below.
+    const gap = (b, k) => free(b) / (b.rail ? k : k + 1);
+    const placed = { rails: 0, drawers: 0, shelves: 0 };
+    if (v.depth >= 24) for (const b of bays) if (placed.rails < v.rails) { b.rail = true; placed.rails++; }
+    for (; placed.drawers < v.drawers; placed.drawers++) {
+      const fits = bays.filter(b => b.drawers < MAX_DRAWERS && free(b) - DRAWER >= 0);
+      if (!fits.length) break;
+      // Finish a started stack first, then use the emptiest section.
+      (fits.find(b => b.drawers > 0 && b.drawers < 4) || fits.reduce((a, b) => free(b) > free(a) ? b : a)).drawers++;
+    }
+    for (; placed.shelves < v.shelves; placed.shelves++) {
+      const best = bays.reduce((a, b) => gap(b, b.shelves + 1) > gap(a, a.shelves + 1) ? b : a);
+      if (gap(best, best.shelves + 1) < GAP) break;
+      best.shelves++;
+    }
+    return { bays, bayWidth: v.width / n, inner, placed };
+  }
+
+  function normalize(v0) {
+    const v = { ...v0 }, notes = [];
+    if (v.doors === 'sliding' && (v.depth < 24 || v.width < 48)) {
+      v.doors = 'hinged';
+      notes.push('Sliding doors need 24 in of depth and 48 in of width, so the doors are now hinged.');
+    }
+    if (v.depth < 24 && v.rails > 0) { v.rails = 0; notes.push('Hanging rails need 24 in of depth, so they were removed.'); }
+    const { placed } = layout(v);
+    for (const [k, one] of [['rails', 'hanging rail'], ['drawers', 'drawer'], ['shelves', 'shelf']])
+      if (placed[k] < v[k]) {
+        v[k] = placed[k];
+        const many = one === 'shelf' ? 'shelves' : one + 's';
+        notes.push(`This size fits ${placed[k]} ${placed[k] === 1 ? one : many} with the rest of the contents.`);
+      }
+    return { values: v, notice: notes.join(' ') };
+  }
+
+  function takeoff(v) {
+    const { bays, bayWidth } = layout(v), n = bays.length, sq = 1 / 144;
+    const front = v.width * v.height * sq;
+    const carcass = ((n + 1) * v.height * v.depth + 2 * v.width * v.depth + v.shelves * bayWidth * v.depth + v.width * BASE) * sq;
+    const doors = v.doors === 'hinged' ? n * (bayWidth > 24 ? 2 : 1) : v.doors === 'sliding' ? Math.max(2, Math.round(v.width / 36)) : 0;
+    return {
+      n, doors,
+      board: Math.ceil(carcass * WASTE), back: Math.ceil(front * WASTE), doorBoard: doors ? Math.ceil(front * WASTE) : 0,
+      hinges: v.doors === 'hinged' ? doors * (v.height > 80 ? 5 : 4) : 0,
+      shop: 4 + 2.5 * n + 0.6 * v.drawers + 0.25 * v.shelves + (v.doors === 'sliding' ? 1.5 : 0.75) * doors,
+      fit: 3 + 1.5 * n + 0.3 * doors,
+    };
+  }
+
+  function compute(v, r) {
+    const t = takeoff(v), items = [];
+    const add = (group, label, qty, unit, price) => qty > 0 && items.push({ group, label, qty: Math.round(qty * 100) / 100, unit, price, total: qty * price });
+    add('Cabinet', 'Boards', t.board, 'sq ft', r[v.finish]);
+    add('Cabinet', 'Back panel', t.back, 'sq ft', r.back);
+    add('Doors', 'Door boards', t.doorBoard, 'sq ft', r[v.finish]);
+    add('Doors', 'Hinges', t.hinges, 'pcs', r.hinge);
+    if (v.doors === 'hinged') add('Doors', 'Handles', t.doors, 'pcs', r.handle);
+    if (v.doors === 'sliding') add('Doors', 'Sliding kits', t.doors, 'doors', r.slideKit);
+    add('Drawers, rails and lights', 'Drawers', v.drawers, 'pcs', r.drawer);
+    add('Drawers, rails and lights', 'Hanging rails', v.rails, 'pcs', r.rail);
+    if (v.lights) add('Drawers, rails and lights', 'LED strips', t.n, 'sections', r.led);
+    add('Workshop', 'Workshop time', t.shop, 'hours', r.hour);
+    if (v.install) {
+      add('Delivery and installation', 'Fitting time', t.fit, 'hours', r.hour);
+      add('Delivery and installation', 'Delivery', 1, 'trip', r.delivery);
+    }
+    return { items, markup: r.markup, perUnit: { qty: v.width / 12, label: 'per foot of width' } };
+  }
+
+  function summary(v) {
+    const pl = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+    return [`Wardrobe ${v.width} × ${v.height} × ${v.depth} in, ${FINISH[v.finish].label.toLowerCase().replace('mdf', 'MDF')}`,
+      { open: 'No doors', hinged: 'Hinged doors', sliding: 'Sliding doors' }[v.doors],
+      `${pl(v.rails, 'hanging rail')}, ${pl(v.drawers, 'drawer')}, ${pl(v.shelves, 'shelf', 'shelves')}${v.lights ? ', LED lighting' : ''}`,
+      v.install ? 'With delivery and installation' : 'Pickup from the workshop'];
+  }
+
+  // Front view to scale: 2.4 px = 1 in. view 0 = inside, 1 = doors.
+  function draw(v, view = 0) {
+    const S = 2.4, W = 640, FLOOR = 306, w = v.width * S, h = v.height * S, x0 = (W - w) / 2, y0 = FLOOR - h;
+    const [face, edge, inside] = FINISH[v.finish].c;
+    const { bays, bayWidth } = layout(v), t = takeoff(v), bw = bayWidth * S, base = BASE * S;
+    const f = n => n.toFixed(1);
+    const rect = (x, y, a, b, fill, extra = '') => `<rect x="${f(x)}" y="${f(y)}" width="${f(a)}" height="${f(b)}" fill="${fill}" ${extra}/>`;
+    const st = `stroke="${edge}" stroke-width="1"`;
+    let s = rect(x0, y0, w, h, inside, st);
+    const top = y0 + 3, bottom = FLOOR - base;
+    const CLOTHES = ['#31506b', '#c9d3da', '#8a3b3b', '#5b6f5c', '#d8c9ad', '#2b3036'];
+    if (!(view === 1 && t.doors)) {
+      bays.forEach((b, i) => {
+        const x = x0 + i * bw + 3, iw = bw - 6;
+        if (v.lights) s += rect(x, top, iw, bottom - top, 'url(#glow)');
+        const stack = bottom - b.drawers * DRAWER * S;
+        for (let d = 0; d < b.drawers; d++) {
+          const y = stack + d * DRAWER * S;
+          s += rect(x, y, iw, DRAWER * S, face, st) + rect(x + iw / 2 - 9, y + 5, 18, 2.5, '#2b3036');
+        }
+        // Clothes hang above the drawers; shelves share what is left.
+        const hangTop = b.rail ? stack - HANG * S : stack;
+        const slots = b.rail ? b.shelves : b.shelves + 1, gap = (hangTop - top) / Math.max(1, slots);
+        for (let k = 1; k <= b.shelves; k++) {
+          const y = top + gap * k;
+          s += rect(x, y - 1.5, iw, 3, face, st);
+          const c = CLOTHES[(i * 2 + k) % 6], c2 = CLOTHES[(i + k * 3 + 1) % 6];
+          if (gap > 20) s += k % 2 ? rect(x + 6, y - 9.5, iw * .36, 4, c, 'rx="1"') + rect(x + 6, y - 5.5, iw * .36, 4, c2, 'rx="1"')
+            : rect(x + iw * .5, y - 15.5, iw * .34, 14, c2, 'rx="1.5"');
+        }
+        if (b.rail) {
+          const y = hangTop + 8;
+          s += rect(x, y, iw, 2.5, '#59646b');
+          for (let q = 0, cx = x + 8; cx < x + iw - 10; cx += 9, q++)
+            s += `<path d="M${f(cx)} ${f(y + 8)}l3.5-5 3.5 5v${50 + (q * 17 + i * 11) % 27}h-7z" fill="${CLOTHES[(q + i * 2) % 6]}"/>`;
+        }
+      });
+      for (let i = 1; i < bays.length; i++) s += rect(x0 + i * bw - 2, top, 4, bottom - top, face, st);
+    } else {
+      const dw = w / t.doors;
+      for (let i = 0; i < t.doors; i++) {
+        const x = x0 + i * dw;
+        s += rect(x, y0 + 3, dw, bottom - y0 - 3, face, st);
+        if (v.finish === 'painted') s += rect(x + 9, y0 + 14, dw - 18, bottom - y0 - 25, 'none', st);
+        if (v.finish === 'oak' || v.finish === 'walnut')
+          for (let k = 1; k < 5; k++) s += `<path d="M${f(x + dw * k / 5)} ${f(y0 + 5)}q${k % 2 ? 4 : -4} ${f(h / 3)} 0 ${f(bottom - y0 - 9)}" fill="none" stroke="${edge}" stroke-opacity=".35"/>`;
+        const pairs = t.doors === bays.length * 2, hx = v.doors === 'sliding' ? x + (i % 2 ? 7 : dw - 10) : pairs ? (i % 2 ? x + 5 : x + dw - 8) : x + dw - 8;
+        s += rect(hx, FLOOR - 42 * S, 3, 34, '#2b3036', 'rx="1.5"');
+      }
+    }
+    s += rect(x0, y0, w, 3, face, st) + rect(x0, y0, 3, h, face, st) + rect(x0 + w - 3, y0, 3, h, face, st) + rect(x0, bottom, w, base, face, st);
+    const dim = 'stroke="#22282d" stroke-width="1.5" fill="none"', tx = 'font-size="17" font-weight="600" fill="#22282d"';
+    return `<svg viewBox="0 0 ${W} 330" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Drawing of the wardrobe, ${view === 1 && t.doors ? 'doors closed' : 'inside view'}">
+      <defs><linearGradient id="glow" x2="0" y2="1"><stop stop-color="#fff3c9" stop-opacity=".9"/><stop offset="1" stop-color="#fff3c9" stop-opacity=".15"/></linearGradient></defs>
+      ${rect(-2000, FLOOR - 9, 5000, 9, '#f4f6f7')}${rect(-2000, FLOOR, 5000, 40, '#a7825c')}
+      ${rect(x0 - 5, FLOOR, w + 10, 5, '#000', 'opacity=".18"')}${s}
+      <path d="M${f(x0 - 14)} ${f(y0)}V${FLOOR}m-5 0h10M${f(x0 - 19)} ${f(y0)}h10M${f(x0)} ${f(y0 - 10)}h${f(w)}M${f(x0)} ${f(y0 - 15)}v10m${f(w)}-10v10" ${dim}/>
+      <text x="${f(x0 - 24)}" y="${f(FLOOR - h / 2 + 4)}" text-anchor="end" ${tx}>${v.height} in</text>
+      <text x="${W / 2}" y="${f(y0 - 17)}" text-anchor="middle" ${tx}>${v.width} in</text></svg>`;
+  }
+
+  const calc = {
+    id: 'wardrobe', title: 'Custom wardrobe calculator', lead: 'Set the size and what goes inside. The price updates as you go.',
+    business: 'Sample Cabinet Co.', subject: 'New wardrobe quote request',
+    note: 'Estimate before tax. The final price follows a measuring visit.',
+    theme: { accent: '#24506e', accentDark: '#1a3c54', scene: '#d5dee3', page: '#f1f3f4', line: '#d3d9dc', art: 'clamp(215px, 34vw, 430px)' },
+    views: ['Show doors', 'Show inside'], // button label in view 0 and view 1
+    hasViews: v => v.doors !== 'open',
+    viewFor: (key, v) => v.doors === 'open' || ['rails', 'drawers', 'shelves', 'lights', 'depth'].includes(key) ? 0 : ['doors', 'finish'].includes(key) ? 1 : null,
+    fields, rates, normalize, layout, takeoff, compute, summary, draw,
+  };
+  if (typeof module !== 'undefined') module.exports = calc; else root.CALC = calc;
+})(this);
+</script>
+<script>// Shared interface: builds the form from CALC.fields and shows the quote.
+(function () {
+  const { defaults, quote, clamp, money } = ENGINE;
+  let values = defaults(CALC.fields), rates = defaults(CALC.rates), last = null, view = 0;
+  const $ = id => document.getElementById(id);
+  const el = (tag, props = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) k in n ? n[k] = v : n.setAttribute(k, v);
+    n.append(...kids);
+    return n;
+  };
+  const painters = [], boxes = {};
+
+  function set(key, value) {
+    const res = CALC.normalize({ ...values, [key]: value });
+    values = res.values;
+    // Explain an automatic change right under the field that caused it.
+    boxes[key].after($('notice'));
+    $('notice').textContent = res.notice || '';
+    if (CALC.viewFor) view = CALC.viewFor(key, values) ?? view;
+    paint();
+  }
+
+  const builders = {
+    range(f) {
+      const num = el('input', { type: 'number', id: f.key, min: f.min, max: f.max, value: f.value, inputMode: 'numeric' });
+      const bar = el('input', { type: 'range', min: f.min, max: f.max, step: f.step, 'aria-label': f.label });
+      bar.oninput = () => set(f.key, +bar.value);
+      num.oninput = () => { const n = parseFloat(num.value); if (n >= f.min && n <= f.max) set(f.key, n); };
+      num.onchange = () => { const n = clamp(num.value, f); set(f.key, n ?? values[f.key]); num.value = values[f.key]; };
+      painters.push(() => { bar.value = values[f.key]; if (document.activeElement !== num) num.value = values[f.key]; });
+      return el('div', { className: 'field' },
+        el('div', { className: 'row' }, el('label', { htmlFor: f.key, textContent: f.label }), el('span', { className: 'num' }, num, f.unit)),
+        bar, el('p', { className: 'hint', textContent: `${f.min} to ${f.max} ${f.unit}. ${f.hint || ''}` }));
+    },
+    choice(f) {
+      const box = el('div', { className: 'choices' });
+      const btns = f.options(values).map(o => {
+        const input = el('input', { type: 'radio', name: f.key, value: o.value });
+        input.onchange = () => set(f.key, o.value);
+        box.append(el('label', {}, input, el('span', { textContent: o.label })));
+        return input;
+      });
+      painters.push(() => f.options(values).forEach((o, i) => { btns[i].disabled = !!o.disabled; btns[i].checked = values[f.key] === o.value; }));
+      return el('fieldset', { className: 'field' }, el('legend', { textContent: f.label }), box);
+    },
+    stepper(f) {
+      const out = el('output');
+      const less = el('button', { type: 'button', textContent: '−', 'aria-label': 'Fewer: ' + f.label });
+      const more = el('button', { type: 'button', textContent: '+', 'aria-label': 'More: ' + f.label });
+      less.onclick = () => set(f.key, Math.max(f.min, values[f.key] - 1));
+      more.onclick = () => set(f.key, Math.min(f.max, values[f.key] + 1));
+      painters.push(() => { out.textContent = values[f.key]; less.disabled = values[f.key] <= f.min; more.disabled = values[f.key] >= f.max; });
+      const name = el('span', { className: 'name', textContent: f.label });
+      if (f.note) name.append(el('small', { textContent: f.note }));
+      return el('div', { className: 'field row step' }, name, el('div', { className: 'stepper' }, less, out, more));
+    },
+    toggle(f) {
+      const input = el('input', { type: 'checkbox' });
+      input.onchange = () => set(f.key, input.checked);
+      painters.push(() => { input.checked = values[f.key]; });
+      return el('label', { className: 'field check' }, input, f.label);
+    },
+  };
+
+  const line = (a, b) => el('div', { className: 'line' }, el('span', { textContent: a }), el('span', { textContent: b }));
+
+  function paint() {
+    painters.forEach(p => p());
+    $('art').innerHTML = CALC.draw(values, view);
+    if (CALC.views) { $('viewBtn').hidden = !CALC.hasViews(values); $('viewBtn').textContent = CALC.views[view]; }
+    const q = last = quote(CALC, values, rates);
+    const bad = !!q.error;
+    $('error').textContent = q.error || '';
+    $('result').hidden = bad;
+    $('send').disabled = bad;
+    $('barTotal').textContent = bad ? 'Check the form' : `${money(q.low)} – ${money(q.high)}`;
+    if (bad) return;
+    $('total').textContent = `${money(q.low)} – ${money(q.high)}`;
+    $('per').textContent = `About ${money(q.perUnit.value)} ${q.perUnit.label}`;
+    $('groups').replaceChildren(...q.groups.map(g => line(g.label, money(g.total))));
+    $('takeoff').replaceChildren(...q.items.map(i => line(`${i.label}: ${i.qty} ${i.unit}`, money(i.total))),
+      line('Your cost', money(q.cost)), line(`Markup ${rates.markup}%`, money(q.margin)), line('Price', money(q.price)));
+  }
+
+  // Page
+  document.title = `${CALC.title} | ${CALC.business}`;
+  $('biz').textContent = CALC.business;
+  $('title').textContent = CALC.title;
+  $('lead').textContent = CALC.lead;
+  $('note').textContent = CALC.note;
+  const css = { accent: '--accent', accentDark: '--accent-dark', scene: '--scene', page: '--page', line: '--line', art: '--art' };
+  for (const [k, c] of Object.entries(CALC.theme || {})) document.documentElement.style.setProperty(css[k], c);
+  $('viewBtn').onclick = () => { view = view ? 0 : 1; paint(); };
+  $('fields').append(...CALC.fields.map(f => boxes[f.key] = builders[f.type](f)));
+
+  // Owner's prices
+  function buildRates() {
+    const groups = [...new Set(CALC.rates.map(r => r.group))];
+    $('rates').replaceChildren(...groups.map(g => el('fieldset', {}, el('legend', { textContent: g }), ...CALC.rates.filter(r => r.group === g).map(r => {
+      const input = el('input', { type: 'number', min: 0, step: 'any', value: rates[r.key] });
+      input.oninput = () => { const n = clamp(input.value, { min: 0, max: 100000 }); if (n !== null) { rates[r.key] = n; paint(); } };
+      input.onchange = () => { input.value = rates[r.key]; };
+      return el('label', { className: 'rate' }, el('span', { textContent: r.label }, ), el('span', { className: 'num' }, input, r.unit));
+    }))));
+  }
+  buildRates();
+  $('ownerBtn').onclick = () => {
+    const open = $('owner').hidden;
+    $('owner').hidden = !open;
+    $('ownerBtn').setAttribute('aria-expanded', open);
+    $('ownerBtn').textContent = open ? 'Close owner view' : 'Open owner view';
+    if (open) $('owner').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  $('reset').onclick = () => { rates = defaults(CALC.rates); buildRates(); paint(); };
+
+  // Lead form. The demo shows the email instead of sending it.
+  $('form').onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target));
+    const contact = d.contact.trim();
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || contact.replace(/\D/g, '').length >= 7;
+    $('contactErr').textContent = ok ? '' : 'Enter an email address or a phone number.';
+    if (!ok) return $('contact').focus();
+    if (last.error) return;
+    $('mail').textContent = [`Subject: ${CALC.subject}`, '', `Name: ${d.name.trim()}`, `Contact: ${contact}`, `ZIP code: ${d.zip.trim() || 'not given'}`, '',
+      ...CALC.summary(values), '', `Shown to customer: ${money(last.low)} – ${money(last.high)}`, `Calculated price: ${money(last.price)}`, `Your cost: ${money(last.cost)}`].join('\n');
+    $('sent').hidden = false;
+    $('sent').focus();
+  };
+
+  paint();
+})();
+</script>
+</body>
+</html>

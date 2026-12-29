@@ -1,5 +1,6 @@
 # Quote calculators
 
-Instant quote calculators for business websites.
+Instant quote calculators for business websites. Demos with sample prices; the forms do not send anything.
 
-- [Fence cost calculator](https://gib1skus.github.io/quote-calculators/fence/): demo with sample prices. The form does not send anything.
+- [Fence cost calculator](https://gib1skus.github.io/quote-calculators/fence/)
+- [Custom wardrobe calculator](https://gib1skus.github.io/quote-calculators/wardrobe/)
