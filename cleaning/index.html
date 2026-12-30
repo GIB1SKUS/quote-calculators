@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home cleaning price | Sample Cleaning Co.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&display=swap">
 <style>
-/* A box of washing powder: blue, red, yellow, a starburst, foam and a coupon. */
-:root { --ink:#0b1f5c; --soft:#41528f; --page:#fff; --line:#0b1f5c33; --edge:#0b1f5c; --accent:#f0362f; --on:#fff; --focus:#0b1f5c; --r:10px; --ownerBg:#0b1f5c; --ownerInk:#fff;
-  --display:"Bowlby One","Arial Black",Impact,sans-serif; --body:Rubik,"Trebuchet MS",system-ui,sans-serif; }
+/* A service order: home facts, a room-by-room timetable and a price that stays in view on top. */
+:root { --ink:#13233f; --soft:#53627a; --page:#fff; --line:#d3dce8; --edge:#8293ab; --accent:#0b5cad; --on:#fff; --focus:#d97706; --r:6px; --ownerBg:#edf2f8; --ownerInk:#13233f;
+  --display:"Public Sans","Segoe UI",sans-serif; --body:"Public Sans","Segoe UI",sans-serif; }
 * { box-sizing:border-box; min-width:0; }
 [hidden] { display:none !important; }
 html { scroll-padding-top:16px; }
@@ -72,119 +72,67 @@ form .msg { margin:0 0 12px; }
 @media (max-width:900px) { #owner { grid-template-columns:minmax(0,1fr); gap:28px; } }
 @media (max-width:560px) { .owner > div { padding:32px 18px; } #rates { columns:1; } }
 
-h2, legend { font-family:var(--display); font-weight:400; font-size:clamp(28px,3.400vw,44px); line-height:1.05; }
-.wrap { max-width:1320px; margin:auto; padding-inline:28px; }
-.hero { background:#1c6fe8; color:#fff; position:relative; overflow:hidden; }
-.brand { padding-top:18px; }
-.brand b { font:400 20px/1 var(--display); }
-.cols { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:20px 48px; align-items:end; }
-.words { align-self:start; padding-top:38px; }
-.say { font:400 clamp(25px,2.700vw,38px)/1.5 var(--display); text-wrap:pretty; }
-.say .stay { white-space:nowrap; }
-.say select { appearance:none; -webkit-appearance:none; font:inherit; line-height:1.15; color:#ffd21f; background:none; border:0; border-bottom:5px solid #fff; border-radius:0; padding:0 27px 0 0; cursor:pointer; max-width:100%;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23fff'/%3E%3C/svg%3E") right 4px center/15px no-repeat; }
-.say select:hover { border-color:#ffd21f; } .say option { color:#0b1f5c; font:16px var(--body); }
-.say :focus-visible { outline-color:#ffd21f; }
-.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-.offer { display:flex; align-items:center; gap:22px; margin:18px 0 90px; }
-.burst { flex:none; position:relative; width:clamp(190px,18vw,246px); aspect-ratio:1; display:grid; place-content:center; text-align:center; color:#0b1f5c; transform:rotate(-8deg); text-decoration:none; }
-.burst svg { position:absolute; inset:0; width:100%; height:100%; }
-.burst span { position:relative; font-weight:700; line-height:1.1; }
-.burst b { display:block; font:400 clamp(44px,4.700vw,64px)/1 var(--display); color:#f0362f; letter-spacing:-.03em; }
-.tip { font-size:17px; max-width:26ch; }
-#plan { position:relative; margin-bottom:34px; }
-#plan svg { width:100%; height:auto; overflow:visible; }
-#plan [data-k]:focus-visible { outline:none; } #plan [data-k]:focus-visible .ring, #plan [data-k]:hover > .ring { stroke:#ffd21f; stroke-width:6; }
-#plan [data-k^=x]:focus-visible > g { stroke:#ffd21f; }
-.foam { position:absolute; left:0; bottom:-1px; width:100%; height:74px; }
-#notice { background:#ffd21f; padding:14px 28px; text-align:center; }
-main { position:relative; background:#fff; margin-top:-3px; }
-.calm { padding-block:36px 64px; }
-/* Twelve weeks of bubbles for every rhythm */
-.freq .choices { display:block; margin-top:20px; }
-.freq .choices label { display:block; border-top:3px solid #0b1f5c; } .freq .choices label:last-child { border-bottom:3px solid #0b1f5c; }
-.freq .choices span { display:grid; grid-template-columns:230px minmax(0,1fr) 128px 170px; gap:24px; align-items:center; border:0; border-radius:0; background:none; padding:13px 16px; font-size:19px; font-weight:700; }
-.freq .choices svg { width:100%; height:auto; max-width:520px; overflow:visible; }
-.freq .choices b { font:400 34px/1 var(--display); text-align:right; } .freq .choices em { font-style:normal; font-weight:500; font-size:16px; }
-.freq .choices label:hover span { background:#e6f2ff; }
-.freq .choices input:checked + span { background:#1c6fe8; color:#fff; } .freq .choices input:checked + span b { color:#ffd21f; }
-.freq .choices input:disabled + span { opacity:.4; }
-.extras { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:18px; margin-top:22px; }
-.extras .check { flex-direction:column; text-align:center; gap:12px; position:relative; font-weight:500; line-height:1.2; }
-.extras .check input { position:absolute; opacity:0; inset:0; width:100%; height:100%; cursor:pointer; }
-.extras svg { width:min(100%,150px); height:auto; border-radius:50%; background:#cfe8ff; transition:transform .18s; }
-.extras .check:hover svg { transform:scale(1.04); }
-.extras .check.on svg { background:#ffd21f; box-shadow:0 0 0 6px #f0362f; } .extras .check.on { font-weight:700; }
-.extras .check:has(:focus-visible) svg { outline:4px solid #0b1f5c; outline-offset:8px; }
-.box { background:#f0362f; color:#fff; }
-.box .wrap { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:64px; padding-block:64px; align-items:start; }
-.tasks { margin:26px 0 0; padding:0; list-style:none; font-size:clamp(22px,2.300vw,30px); line-height:1.2; font-weight:500; }
-.tasks li { padding:26px 0 26px 74px; position:relative; border-top:3px solid #ffffff55; }
-.tasks li::before { content:""; position:absolute; left:0; top:17px; width:52px; height:52px; background:#ffd21f; clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); }
-@media (min-width:901px) { .box section:first-child { position:sticky; top:40px; } .box h2 { font-size:clamp(28px,4.400vw,58px); } .coupon h2 { font-size:32px; } }
-/* Coupon to cut out */
-.coupon { background:#fff; color:#0b1f5c; padding:30px; outline:4px dashed #fff; outline-offset:12px; position:relative; }
-.coupon::before { content:""; position:absolute; left:28px; top:-30px; width:46px; height:32px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 32'%3E%3Cpath fill='%23f0362f' d='M0 0h46v32H0z'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.500' stroke-linecap='round'%3E%3Ccircle cx='9' cy='8' r='5.500'/%3E%3Ccircle cx='9' cy='24' r='5.500'/%3E%3Cpath d='M13 12l28 13M13 20L41 7'/%3E%3C/g%3E%3C/svg%3E") no-repeat; }
-.coupon h2 { font-size:32px; }
-.total { font-weight:400; font-size:clamp(58px,6vw,84px); color:#f0362f; letter-spacing:-.03em; }
-#visit { margin-bottom:14px; font-weight:500; }
-#groups { margin-bottom:8px; } .line { border-top:2px solid var(--line); }
-#days { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:7px; margin:14px 0 24px; }
-#days label { position:relative; margin:0; }
-#days input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
-/* Tear-off calendar pages */
-#days span { display:block; text-align:center; font-weight:500; font-size:14px; line-height:1.3; border:2.500px solid #0b1f5c; padding:0 0 5px; background:#fff; }
-#days span::before { content:""; display:block; height:9px; background:#1c6fe8; margin-bottom:4px; }
-#days b { display:block; font:400 23px/1.1 var(--display); }
-#days input:checked + span { background:#ffd21f; } #days input:checked + span::before { background:#f0362f; }
-#days input:focus-visible + span { outline:3px solid var(--focus); outline-offset:2px; }
-.text { border:2.500px solid #0b1f5c; border-radius:0; }
-.primary { border-radius:0; font:400 21px/1.1 var(--display); background:#1c6fe8; padding:17px; } .primary:hover { background:#0b1f5c; }
-.owner h2 { font-size:30px; } .owner legend { font:700 19px/1.3 var(--body); margin-bottom:4px; }
-.bar { position:sticky; bottom:0; z-index:4; background:#ffd21f; color:#0b1f5c; padding:8px 18px; display:none; }
-.bar b { font:400 27px/1 var(--display); color:#d3170f; }
-.bar a { background:#0b1f5c; color:#fff; text-decoration:none; font-weight:700; padding:12px 18px; }
-@media (max-width:900px) {
-  .wrap { padding-inline:16px; } .brand b { white-space:nowrap; font-size:18px; } .brand span { font-size:14px; text-align:right; line-height:1.2; } .cols { grid-template-columns:minmax(0,1fr); gap:8px; } .words { padding-top:22px; }
-  .say { font-size:clamp(23px,6.300vw,38px); } .offer { margin:14px 0 4px; gap:16px; } .burst { width:158px; } .burst b { font-size:42px; } .burst span { font-size:14px; } .tip { font-size:16px; }
-  .bar { display:block; } .foam { height:52px; } .calm { padding-block:28px 44px; }
-  .freq .choices span { grid-template-columns:minmax(0,1fr) auto; gap:7px 14px; padding:13px 10px; } .freq .choices svg { grid-row:2; } .freq .choices b { font-size:28px; } .freq .choices em { text-align:right; font-size:14px; }
-  .box .wrap { grid-template-columns:minmax(0,1fr); gap:56px; padding-block:40px 48px; } .coupon { padding:24px 16px; outline-offset:7px; } .tasks { font-size:19px; } .tasks li { padding:14px 0 14px 54px; } .tasks li::before { width:38px; height:38px; top:7px; }
+html { scroll-padding-top:96px; }
+.wrap { max-width:1180px; margin:auto; padding-inline:28px; }
+.intro { background:#0b5cad; color:#fff; padding-block:20px 44px; } .brand b { font-size:18px; } .brand span { font-size:15px; }
+h1 { font-size:clamp(30px,3.600vw,44px); font-weight:700; line-height:1.1; letter-spacing:-.02em; margin-top:44px; max-width:22ch; }
+.intro .say { font-size:18px; margin-top:12px; max-width:52ch; }
+.home { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:30px; } .home label { font-weight:600; font-size:15px; }
+.home select { display:block; width:100%; height:50px; margin-top:6px; padding:0 12px; background:#fff; color:var(--ink); border:0; border-radius:6px; font-size:17px; font-weight:600; }
+.home select:focus-visible { outline:3px solid #ffc14d; outline-offset:2px; }
+.quote { position:sticky; top:0; z-index:4; background:#fff; border-bottom:1px solid var(--edge); } .quote .wrap { display:flex; align-items:center; gap:8px 32px; min-height:78px; }
+.quote .total { font-size:30px; letter-spacing:-.02em; } .quote .total + span { margin-left:-22px; color:var(--soft); } .quote a { margin-left:auto; background:var(--accent); color:#fff; font-weight:600; text-decoration:none; border-radius:6px; padding:13px 20px; white-space:nowrap; } .quote a:hover, .primary:hover { background:#08488a; }
+.quote .fact { font-weight:500; border-left:1px solid var(--line); padding-left:32px; }
+#notice, main > .wrap > .msg { padding:14px 18px; background:#fff4de; border-radius:6px; margin-top:28px; font-weight:500; }
+.order { padding-block:48px; } .order + .order { border-top:1px solid var(--line); }
+h2, .kind legend, .freq legend { font-size:25px; font-weight:700; letter-spacing:-.01em; line-height:1.2; } .kind .choices, .freq .choices { margin-top:20px; }
+.kind .choices { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; } .kind .choices span { height:100%; padding:20px; border-color:#b9c6d6; }
+.kind .choices b { display:block; font-size:18px; } .kind strong { display:block; font-size:24px; margin:2px 0 12px; } .kind ul { margin:0; padding:12px 0 0 18px; border-top:1px solid var(--line); font-size:15px; } .kind li { padding:3px 0; }
+.kind .choices input:checked + span, .freq .choices input:checked + span { background:#edf4fc; color:var(--ink); box-shadow:inset 0 0 0 2px var(--accent); border-color:var(--accent); }
+/* Timetable */
+.top2 { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 28px; align-items:end; } .crew { display:flex; gap:20px; font-size:15px; } .crew span { display:flex; align-items:center; gap:8px; } .crew i { width:18px; height:12px; border-radius:2px; }
+.w0 { background:#0b5cad; } .w1 { background:#2b9a8b; } .w2 { background:#7a8aa0; }
+.job, .jobs-head { display:grid; grid-template-columns:22px 190px 250px 82px minmax(0,1fr); gap:0 16px; align-items:center; }
+.jobs-head { margin-top:20px; padding:0 0 8px; font-size:14px; color:var(--soft); border-bottom:2px solid var(--ink); } .jobs-head > :first-child { grid-column:1/3; }
+#axis { position:relative; height:20px; } #axis span { position:absolute; transform:translateX(-50%); white-space:nowrap; } #axis span:first-child { transform:none; } #axis span:last-child { transform:translateX(-100%); }
+.job { min-height:48px; border-bottom:1px solid var(--line); cursor:pointer; } .job:hover { background:#f4f8fc; } .job input { width:22px; height:22px; margin:0; accent-color:var(--accent); } .job b { font-weight:600; } .does { color:var(--soft); font-size:15px; } .min { text-align:right; font-variant-numeric:tabular-nums; }
+.lane { position:relative; align-self:stretch; background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100% / var(--n))); border-right:1px solid var(--line); } .lane i { position:absolute; top:13px; bottom:13px; border-radius:2px; min-width:3px; }
+.off b, .off .min { color:var(--soft); font-weight:400; } #rooms .off b { text-decoration:line-through; } .sub { font-size:17px; margin-top:28px; padding-bottom:8px; border-bottom:2px solid var(--ink); }
+.freq .choices { display:block; border-top:2px solid var(--ink); } .freq .choices label { display:block; } .freq .choices span { display:grid; grid-template-columns:1.200fr 1.200fr 1fr 1fr; gap:4px 16px; align-items:center; min-height:58px; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:12px 16px; } .freq em { font-style:normal; color:var(--soft); } .freq strong { font-variant-numeric:tabular-nums; }
+.last { display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:80px; } .last h2 + * { margin-top:18px; } #groups { border-top:2px solid var(--ink); } #groups .line { padding:12px 0; } #groups .line:first-child { border:0; } #groups span:last-child { font-weight:600; }
+#days { margin-bottom:22px; } #days .choices { margin:0; } #days { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; } #days label { position:relative; } #days input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; } #days span { display:block; text-align:center; border:1px solid var(--edge); border-radius:6px; padding:11px 4px; font-size:15px; } #days input:checked + span { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; } #days input:focus-visible + span { outline:3px solid var(--focus); outline-offset:2px; }
+form label { font-weight:600; } .owner > div { max-width:1180px; padding-inline:28px; } .primary { min-height:50px; }
+@media (max-width:1000px) { .job, .jobs-head { grid-template-columns:22px 150px 82px minmax(0,1fr); } .does, .jobs-head .d { display:none; } .last { grid-template-columns:minmax(0,1fr); gap:48px; } .quote .fact + .fact { display:none; } }
+@media (max-width:640px) {
+  .wrap { padding-inline:18px; } .intro { padding-block:16px 28px; } .brand b { font-size:16px; } .brand span { font-size:14px; } .brand > * { white-space:nowrap; } h1 { margin-top:28px; } .home { grid-template-columns:1fr 1fr; gap:14px 12px; margin-top:22px; } .order { padding-block:36px; }
+  .quote .wrap { min-height:68px; flex-wrap:wrap; align-content:center; gap:0 10px; position:relative; padding-right:130px; } .quote .total { font-size:25px; } .quote .total + span { margin:0; } .quote .fact { border:0; padding:0; width:100%; font-size:14px; } .quote a { position:absolute; right:18px; top:12px; padding:11px 16px; }
+  .kind .choices { grid-template-columns:minmax(0,1fr); gap:10px; } .kind .choices span { padding:16px; }
+  .job { grid-template-columns:22px minmax(0,1fr) auto; padding:11px 0 10px; } .job .lane { grid-column:1/-1; height:10px; margin-top:9px; background:var(--line); border:0; border-radius:2px; } .job .lane i { top:0; bottom:0; } .off .lane { display:none; }
+  .jobs-head { grid-template-columns:minmax(0,1fr); } .jobs-head > :not(#axis) { display:none; }
+  .freq .choices span { grid-template-columns:1fr 1fr; padding:12px; } .freq strong, .freq em:last-child { text-align:right; }
 }
-@media (max-width:620px) { .extras { grid-template-columns:repeat(6,minmax(0,1fr)); gap:18px 10px; } .extras .check { grid-column:span 2; font-size:15px; } .extras .check:nth-child(n+4) { grid-column:span 3; } .extras svg { width:100px; } #days { gap:4px; } #days span { font-size:13px; } }
-@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
+<header class="intro"><div class="wrap">
   <div class="row brand"><b>Sample Cleaning Co.</b><span>Demo with sample prices</span></div>
-  <h1 class="sr">Home cleaning price</h1>
-  <div class="cols">
-    <div class="words">
-      <p class="say" id="say"></p>
-      <div class="offer"><a class="burst" href="#estimate"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path id="rays" fill="#ffd21f"/></svg><span><b data-total></b>per visit</span></a>
-      <p class="tip">Tap a room to skip it. Tap the oven or fridge to have it cleaned inside.</p></div>
-    </div>
-    <div id="plan"></div>
-  </div></div>
-  <svg class="foam" id="foam" viewBox="0 0 1200 74" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-</header>
-<p id="notice" role="status"></p>
-<main>
-  <div class="wrap calm">
-    <div id="freq"></div>
-    <h2 style="margin-top:56px">Anything extra?</h2>
-    <div class="extras" id="extras"></div>
-  </div>
-  <div class="box"><div class="wrap">
-    <section><h2>What we do</h2><ul class="tasks" id="tasks"></ul></section>
-    <section class="coupon" id="estimate">
-      <h2>Your price per visit</h2>
-      <p id="error" class="msg" role="alert"></p>
-      <div id="result"><div class="total" data-total aria-live="polite"></div><p id="visit"></p><div id="groups"></div><p class="small">Before tax. You pay this price unless the home differs from what you entered.</p></div>
-      <h2 style="margin:32px 0 0">Pick a first day</h2>
-      <div id="days" role="radiogroup" aria-label="First day"></div>
-      <form id="form" novalidate>
+  <h1>Price your home cleaning</h1><p class="say">Tell us about your home. You see the time, the team and the price for every visit.</p>
+  <div class="home" id="home"></div>
+</div></header>
+<div class="quote"><div class="wrap"><div class="total" data-total aria-live="polite"></div><span>per visit</span><span class="fact" id="visit"></span><span class="fact" id="first"></span><a href="#book">Book a visit</a></div></div>
+<main><div class="wrap">
+  <p id="notice" role="status"></p><p id="error" class="msg" role="alert"></p>
+  <section class="order" id="kind"></section>
+  <section class="order">
+    <div class="top2"><h2>Rooms and time</h2><div class="crew" id="crew"></div></div>
+    <div class="jobs-head"><span>Room</span><span class="d">What we do</span><span style="text-align:right">Time</span><div id="axis"></div></div>
+    <div id="rooms"></div>
+    <h3 class="sub">Extras</h3><div id="extras"></div>
+  </section>
+  <section class="order" id="freq"></section>
+  <section class="order last" id="book">
+    <div><h2>Price per visit</h2><div id="result"><div id="groups"></div><p class="small" style="margin-top:16px;max-width:56ch">Before tax. You pay this price unless the home differs from what you entered.</p></div></div>
+    <div><h2>Choose the first visit</h2><div id="days" role="radiogroup" aria-label="First visit"></div><form id="form" novalidate>
   <label>Name<input class="text" name="name" autocomplete="name"></label>
   <label>Email or phone<input class="text" id="contact" name="contact" aria-describedby="contactErr"></label>
   <p id="contactErr" class="msg" role="alert"></p>
@@ -195,10 +143,9 @@ main { position:relative; background:#fff; margin-top:-3px; }
   <strong>This is a demo, so nothing was sent.</strong> The business would get this email:
   <pre id="mail"></pre>
 </div>
-
-    </section>
-  </div></div>
-</main>
+</div>
+  </section>
+</div></main>
 <section class="owner" aria-label="Owner view">
   <div>
     <div class="row head">
@@ -212,7 +159,6 @@ main { position:relative; background:#fff; margin-top:-3px; }
   </div>
 </section>
 
-<div class="bar"><div class="row"><span><b data-total></b> per visit</span><a href="#estimate">Book it</a></div></div>
 <script>
 // Shared price engine. Knows nothing about fences or rooms: it only adds up a bill.
 (function (root) {
@@ -321,19 +267,23 @@ main { position:relative; background:#fff; margin-top:-3px; }
     return { values: v, notice: notes.join(' ') };
   }
 
+  // Every line of the work order with its minutes, switched off lines included.
+  function jobs(v, r) {
+    const list = rooms(v), pace = KIND[v.kind].times * ROOMS[v.size] * (v.pets ? 1 + r.pets / 100 : 1), glass = list.filter(x => x.on && x.type !== 'hall').length;
+    return [...list.map(x => ({ ...x, min: r[x.type] * pace })),
+      ...Object.entries(EXTRAS).map(([k, name]) => ({ id: 'x-' + k, type: k, name, extra: true, on: v.extras.includes(k), min: k === 'windows' ? r.windows * glass : r[k] }))];
+  }
+
   function compute(v, r) {
-    const active = rooms(v).filter(x => x.on), items = [];
-    if (!active.length) return { error: 'Every room is skipped. Tap at least one room to clean.' };
-    const pace = KIND[v.kind].times * ROOMS[v.size] * (v.pets ? 1 + r.pets / 100 : 1);
-    let minutes = 0;
+    const work = jobs(v, r).filter(x => x.on), items = [], sum = type => work.filter(x => x.type === type).reduce((n, x) => n + x.min, 0);
+    if (!work.some(x => !x.extra)) return { error: 'Every room is skipped. Choose at least one room.' };
     const time = (group, label, min) => {
       if (min <= 0) return;
-      minutes += min;
       items.push({ group, label, qty: Math.round(min), unit: 'min', total: min / 60 * r.hour });
     };
     for (const [type, group, label] of [['kitchen', 'Kitchen', 'Kitchen'], ['bathroom', 'Bathrooms', 'Bathrooms'], ['bedroom', 'Bedrooms', 'Bedrooms'], ['living', 'Living room and hall', 'Living room'], ['hall', 'Living room and hall', 'Hall']])
-      time(group, label, active.filter(x => x.type === type).length * r[type] * pace);
-    for (const x of v.extras) time('Extras', EXTRAS[x], x === 'windows' ? r.windows * active.filter(a => a.type !== 'hall').length : r[x]);
+      time(group, label, sum(type));
+    for (const x of v.extras) time('Extras', EXTRAS[x], sum(x));
     items.push({ group: 'Travel and supplies', label: 'Travel', qty: 1, unit: 'visit', total: r.travel }, { group: 'Travel and supplies', label: 'Supplies', qty: 1, unit: 'visit', total: r.supplies });
     return {
       items, markup: r.markup, minimum: r.minimum,
@@ -362,129 +312,28 @@ main { position:relative; background:#fff; margin-top:-3px; }
   }
 
   const shown = q => '$' + Math.round(q.price).toLocaleString('en-US');
-  const calc = { id: 'cleaning', subject: 'New cleaning request', start, rates, normalize, compute, summary, shown, rooms, visit, KIND, FREQ, EXTRAS, TASKS };
+  const calc = { id: 'cleaning', subject: 'New cleaning request', start, rates, normalize, compute, summary, shown, rooms, jobs, visit, KIND, FREQ, EXTRAS, TASKS };
   if (typeof module !== 'undefined') module.exports = calc; else root.CALC = calc;
 })(this);
 </script>
 <script>
-// Cleaning picture: the home cut open like a dollhouse. Rooms you skip stay dark and dusty.
+// The timetable of a visit: who does what, and when.
 (function (root) {
-  const C = typeof module !== 'undefined' ? require('./calc.js') : root.CALC;
-  const f = n => n.toFixed(1), NAVY = '#0b1f5c', RED = '#f0362f', YEL = '#ffd21f', BLUE = '#1c6fe8';
-  const rect = (x, y, w, h, fill, more = '') => `<rect x="${f(x)}" y="${f(y)}" width="${f(Math.max(0, w))}" height="${f(Math.max(0, h))}" fill="${fill}" ${more}/>`;
-  const p = (d, fill, more = '') => `<path d="${d}" fill="${fill}" ${more}/>`;
-  const line = (d, c = NAVY, w = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-
-  // Living room, hall and kitchen downstairs; bedrooms and bathrooms share the floors above.
-  const WEIGHT = { living: 3.4, hall: 1.9, kitchen: 3, bedroom: 2.4, bathroom: 1.5 };
-  function plan(v, narrow) {
-    const all = C.rooms(v), up = all.filter(r => WEIGHT[r.type] && /bed|bath/.test(r.type)), total = up.reduce((s, r) => s + WEIGHT[r.type], 0);
-    const rows = Array.from({ length: Math.ceil(total / (narrow ? 5.2 : 10)) }, () => ({ w: 0, rooms: [] }));
-    for (const r of [...up].sort((a, b) => WEIGHT[b.type] - WEIGHT[a.type])) { const row = rows.reduce((a, b) => b.w < a.w - 1e-9 ? b : a); row.rooms.push(r); row.w += WEIGHT[r.type]; }
-    const down = ['living', 'hall', 'kitchen'].map(id => all.find(r => r.id === id));
-    rows.push({ w: down.reduce((s, r) => s + WEIGHT[r.type], 0), rooms: down });
-    const W = narrow ? 400 : 860, P = narrow ? 18 : 34, RH = narrow ? 142 : 186, ROOF = narrow ? 92 : 138, out = [];
-    let y = ROOF;
-    for (const row of rows) { let x = P; for (const r of row.rooms) { const w = WEIGHT[r.type] / row.w * (W - 2 * P); out.push({ ...r, x, y, w, h: RH }); x += w; } y += RH; }
-    return { W, H: y + 16, P, ROOF, RH, rooms: out };
-  }
-
-  const star = (x, y, r, c = '#fff') => p(`M${f(x)} ${f(y - r)}Q${f(x + r * .14)} ${f(y - r * .14)} ${f(x + r)} ${f(y)}Q${f(x + r * .14)} ${f(y + r * .14)} ${f(x)} ${f(y + r)}Q${f(x - r * .14)} ${f(y + r * .14)} ${f(x - r)} ${f(y)}Q${f(x - r * .14)} ${f(y - r * .14)} ${f(x)} ${f(y - r)}z`, c);
-  const bubble = (x, y, r) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-width="2.500"/><path d="M${f(x - r * .55)} ${f(y - r * .1)}q${f(r * .05)}-${f(r * .45)} ${f(r * .5)}-${f(r * .5)}" fill="none" stroke="#fff" stroke-width="${f(Math.max(2, r * .16))}" stroke-linecap="round"/>`;
-  const tick = (x, y, on) => `<circle cx="${x}" cy="${y}" r="12" fill="${on ? RED : YEL}" stroke="${NAVY}" stroke-width="2.500"/>` + line(on ? `M${x - 5} ${y}l4 4 7-8` : `M${x - 5} ${y}h10M${x} ${y - 5}v10`, on ? '#fff' : NAVY, 3);
-
-  // Furniture is drawn from the floor up in a room 150 units high; w is the room width in the same units.
-  const PAPER = { living: 'pLiving', kitchen: 'pKitchen', hall: 'pHall', bathroom: 'pBath' };
-  const QUILT = [[RED, '#ff8d7a'], ['#1c6fe8', '#8fc0ff'], ['#ffb000', '#ffe07a'], ['#12806a', '#7fd0b8'], ['#e0559a', '#ffb3d3']];
-  const pane = (x, y, w, h, shiny) => rect(x - 5, y - 5, w + 10, h + 10, '#fff') + rect(x, y, w, h, '#a9e2ff') + p(`M${f(x)} ${f(y + h)}V${f(y + h * .35)}L${f(x + w * .55)} ${f(y)}H${f(x + w * .85)}L${f(x + w * .1)} ${f(y + h)}z`, '#d9f4ff') + line(`M${f(x + w / 2)} ${f(y)}v${f(h)}M${f(x)} ${f(y + h / 2)}h${f(w)}`, '#fff', 4) + rect(x - 9, y + h + 4, w + 18, 6, '#e3ebf7') + (shiny ? star(x + w - 2, y + 4, 13, YEL) + star(x + 6, y + h - 6, 8, YEL) : '');
-  function inside(r, w, v, has) {
-    const win = has('windows'), m = w / 2;
-    if (r.type === 'bedroom') {
-      const i = (+r.id.slice(7) || 1) - 1, [q, q2] = QUILT[i % 5], bx = w > 190 ? w - 146 : m - 62;
-      let s = pane(w > 190 ? 40 : m - 24, -112, 46, 42, win) + (w > 235 ? rect(w - 112, -118, 50, 36, NAVY) + rect(w - 107, -113, 40, 26, YEL) + p(`M${f(w - 107)} -87l14-16 10 9 8-7 8 14z`, RED) : '');
-      s += p(`M${f(bx + 118)} 0V-62q0-10 10-10h4v72z`, '#8a4b22') + p(`M${f(bx)} 0v-34h9V0z`, '#8a4b22') + rect(bx + 4, -26, 118, 14, '#a86030') + rect(bx + 6, -42, 114, 17, '#fff', 'rx="5"') + p(`M${f(bx + 88)} -42q-2-15 14-14 18-1 17 14z`, '#dfeaff')
-        + p(`M${f(bx + 2)} -14V-40q0-10 12-10h72q8 0 8 9v27z`, q) + p(`M${f(bx + 76)} -50h10q8 0 8 9v27h-18z`, q2) + [16, 36, 56].map((d, k) => star(bx + d, -30 + (k % 2) * 6, 6, q2)).join('');
-      if (w > 190) s += rect(bx - 40, -30, 30, 30, '#8a4b22') + rect(bx - 37, -22, 24, 3, '#5d2f13') + rect(bx - 27, -46, 4, 16, NAVY) + p(`M${f(bx - 38)} -44l5-20h16l5 20z`, YEL);
-      return s;
-    }
-    if (r.type === 'bathroom') {
-      const wc = w > 128, tx = wc ? 10 : m - 43;
-      let s = rect(tx + 24, -118, 40, 46, '#fff', 'rx="20"') + rect(tx + 28, -114, 32, 38, '#bfe9ff', 'rx="16"') + line(`M${f(tx + 36)} -88l14-16`, '#fff', 4);
-      s += line(`M${f(tx + 76)} -34V-62q0-9-10-9t-10 9`, '#8fa4bf', 5) + p(`M${f(tx)} -40h86q0 32-22 34H${f(tx + 22)}q-22-2-22-34z`, '#fff') + rect(tx - 4, -45, 94, 8, '#fff', 'rx="4"') + p(`M${f(tx + 56)} -6h24q6-11 6-22-10 14-30 22z`, '#cfdcef') + p(`M${f(tx + 14)} -8l-6 8h10l5-7zM${f(tx + 72)} -8l6 8H${f(tx + 68)}l-5-7z`, YEL);
-      s += [[12, 9], [25, 12], [40, 9], [52, 7]].map(([x, q]) => `<circle cx="${f(tx + x)}" cy="-47" r="${q}" fill="#fff" stroke="#9fd6f5" stroke-width="1.500"/>`).join('');
-      if (wc) s += rect(w - 34, -62, 24, 30, '#fff', 'rx="4"') + p(`M${f(w - 48)} -34h38v8q-6 12-14 14v12H${f(w - 38)}v-10q-10-6-10-24z`, '#fff') + p(`M${f(w - 24)} -12v12h-6v-11z`, '#cfdcef') + rect(w - 50, -38, 40, 6, RED, 'rx="3"');
-      if (w > 190) s += pane(m + 6, -112, 34, 34, win) + rect(m + 4, -56, 30, 5, '#8fa4bf') + p(`M${f(m + 8)} -54h22v30h-22z`, YEL);
-      return s;
-    }
-    if (r.type === 'living') {
-      const big = w > 210, sx = big ? 26 : 8, sw = Math.min(136, w - 16);
-      let s = pane(big ? w - 92 : w - 62, -116, big ? 62 : 44, 52, win) + rect(sx + 18, -122, 34, 42, NAVY) + rect(sx + 23, -117, 24, 32, '#fff') + `<circle cx="${sx + 35}" cy="-101" r="8" fill="${RED}"/>` + (sw > 110 ? rect(sx + 62, -112, 40, 30, NAVY) + rect(sx + 67, -107, 30, 20, '#12806a') : '');
-      s += p(`M${sx - 10} 0h${f(sw + 34)}l8 8H${sx - 20}z`, YEL) + p(`M${sx + 6} -34v-22q0-14 14-14h${f(sw - 40)}q14 0 14 14v22z`, '#d62820') + line(`M${f(sx + sw / 2 - 3)} -68v30`, '#a81812', 3) + rect(sx + 8, -36, sw - 22, 20, RED, 'rx="6"') + rect(sx - 4, -48, 20, 40, RED, 'rx="9"') + rect(sx + sw - 20, -48, 20, 40, '#d62820', 'rx="9"') + rect(sx + 4, -9, 6, 9, NAVY) + rect(sx + sw - 14, -9, 6, 9, NAVY) + p(`M${sx + 24} -38l5-22 21 5-4 18z`, YEL);
-      if (big) s += line(`M${f(w - 34)} 0V-78`, NAVY, 4) + p(`M${f(w - 52)} -76l8-26h20l8 26z`, '#fff3c0', `stroke="${NAVY}" stroke-width="2.500"`) + rect(w - 46, -4, 24, 4, NAVY);
-      if (v.pets) { const cx = big ? w - 84 : sx + sw - 54, cy = big ? 4 : -34; s += `<g transform="translate(${f(cx)} ${cy})">` + p('M-22 0q-6-30 14-36l2-14 8 7h8l8-7 1 18q-2 8-8 10 6 8 4 22z', '#e88a2b') + p('M-22 0q-14-2-13-16 1-8 6-6 3 2-1 7 0 8 12 10z', '#e88a2b') + line('M-12-20h9M-14-12h9M4-46l3-1M12-46l3-1', '#9c4d0b', 3) + p('M2-39h3v4H2zM12-39h3v4h-3z', NAVY) + p('M7-34h4l-2 3z', '#fff') + '</g>'; }
-      return s;
-    }
-    if (r.type === 'hall') {
-      const dx = w > 130 ? w - 72 : m - 27, low = has('laundry');
-      let s = rect(dx - 5, -116, 64, 116, '#fff') + rect(dx, -111, 54, 111, '#12806a') + rect(dx + 10, -100, 34, 34, '#a9e2ff') + rect(dx + 10, -54, 34, 40, '#0d6655') + `<circle cx="${f(dx + 8)}" cy="-54" r="4" fill="${YEL}"/>`;
-      if (w > 130) s += rect(12, -106, w - 100, 7, '#8a4b22') + p('M22-100l16-4 10 6-2 52H20z', BLUE) + (w > 145 ? p('M56-100q9-4 14 2l2 34H54z', YEL) : '');
-      const bx = w > 130 ? 38 : 20;
-      if (low) s += p(`M${bx - 24} -32h48l-6 32h-36z`, '#e9b45c') + line(`M${bx - 20} -22h40M${bx - 18} -12h36`, '#a8701f', 2.5) + p(`M${bx - 24} -32q2-16 14-12 6-12 16-3 16-3 18 15z`, '#fff') + p(`M${bx - 8} -32q6-12 16-8 6 2 6 8z`, RED);
-      else s += p(`M${bx - 17} -26h34l-5 26h-24z`, RED) + line(`M${bx - 15} -26q15-24 30 0`, NAVY, 2.5) + `<g fill="#fff"><circle cx="${bx - 9}" cy="-28" r="7"/><circle cx="${bx + 2}" cy="-31" r="9"/><circle cx="${bx + 11}" cy="-27" r="6"/></g>`;
-      return s;
-    }
-    // Kitchen: the oven and the fridge are buttons of their own, see draw().
-    const cab = has('cabinets'), cw = w - 128;
-    let s = rect(64, -46, cw, 46, cab ? '#5c2f14' : '#fff') + rect(6, -50, w - 66, 7, '#8a4b22');
-    const n = Math.max(1, Math.round(cw / 40));
-    for (let i = 0; i < n; i++) { const x = 64 + i * cw / n, q = cw / n; s += cab ? rect(x + 4, -38, q - 8, 34, '#ffe9b8') + line(`M${f(x + 4)} -21h${f(q - 8)}`, '#a86030', 3) + rect(x + 8, -34, 7, 12, RED) + rect(x + 17, -32, 7, 10, BLUE) + rect(x + 8, -16, 10, 11, '#12806a') : rect(x + 3, -40, q - 6, 36, '#e4ecfa', 'rx="2"') + rect(x + q - 11, -32, 3, 12, NAVY); }
-    if (w > 215) { s += pane(m - 20, -116, 54, 40, win) + line(`M${f(m + 8)} -50v-14q0-8-9-8`, '#8fa4bf', 5); } else if (win) s += star(m, -90, 12, YEL);
-    s += p('M14-116h36l8 24H6z', '#c7d3e6') + rect(24, -140, 16, 26, '#aebdd6') + p('M22-51h22v-13H22zM44-60h9', NAVY, `stroke="${NAVY}" stroke-width="3"`);
-    return s;
-  }
-
-  function draw(v, narrow = false) {
-    const g0 = plan(v, narrow), { W, H, P, ROOF, RH } = g0, k = RH / 158, has = x => v.extras.includes(x);
-    const button = (id, name, on, body) => `<g data-k="${id}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${name}">${body}</g>`;
-    let s = '';
-    // Roof with scalloped tiles, a chimney that blows soap bubbles, an attic window.
-    const cx = W * .73, peak = 16, ch = narrow ? .7 : 1;
-    // Bubbles drift up from the chimney and past the edge of the drawing.
-    s += [[14, -8, 13], [44, -34, 21], [2, -58, 11], [70, -88, 34], [8, -118, 17], [-44, -168, 46], [96, -172, 15], [38, -236, 24], [150, -226, 62], [-120, -262, 19], [-30, -318, 12]].slice(0, narrow ? 3 : H > 600 ? 5 : 11).map(([x, y, r]) => bubble(cx + (x + 18) * ch, ROOF * .5 - 42 * ch + y * ch, r * ch)).join('');
-    s += rect(cx, ROOF * .5 - 34 * ch, 38 * ch, ROOF * .6, '#fff') + rect(cx + 26 * ch, ROOF * .5 - 34 * ch, 12 * ch, ROOF * .6, '#cfdcef') + rect(cx - 5 * ch, ROOF * .5 - 42 * ch, 48 * ch, 12 * ch, NAVY);
-    const over = narrow ? 14 : 28, slope = `M${P - over} ${ROOF}L${W * .2} ${peak}H${W * .8}L${W - P + over} ${ROOF}z`;
-    let tiles = ''; const tw = narrow ? 22 : 34, th = narrow ? 15 : 21;
-    for (let r = 0, y = peak - 4; y < ROOF; r++, y += th) for (let x = -tw * (r % 2) / 2; x < W; x += tw) tiles += `M${f(x)} ${f(y)}q0 ${f(th * 1.25)} ${tw / 2} ${f(th * 1.25)}t${tw / 2} ${f(-th * 1.25)}`;
-    s += `<clipPath id="roof"><path d="${slope}"/></clipPath><path d="${slope}" fill="${RED}"/><path d="${tiles}" clip-path="url(#roof)" fill="none" stroke="#b81710" stroke-width="3"/>`;
-    s += `<circle cx="${f(W * .4)}" cy="${f(ROOF * .58)}" r="${f(ROOF * .24)}" fill="#fff"/><circle cx="${f(W * .4)}" cy="${f(ROOF * .58)}" r="${f(ROOF * .18)}" fill="#a9e2ff"/>` + line(`M${f(W * .4 - ROOF * .18)} ${f(ROOF * .58)}h${f(ROOF * .36)}M${f(W * .4)} ${f(ROOF * .4)}v${f(ROOF * .36)}`, '#fff', 4);
-    s += rect(P - over, ROOF - 5, W - 2 * P + over * 2, 11, '#fff') + rect(P - 11, ROOF, W - 2 * P + 22, H - ROOF, '#fff') + rect(W - P + 4, ROOF + 6, 7, H - ROOF, '#cfdcef');
-
-    for (const r of g0.rooms) {
-      const { x, y, w, h } = r, i = r.type === 'bedroom' ? (+r.id.slice(7) || 1) - 1 : 0, wu = w / k, paper = PAPER[r.type] || 'pBed' + i % 3, sk = narrow ? 13 : 15;
-      const floor = r.type === 'bathroom' || r.type === 'kitchen' ? 'url(#tiles)' : '#c98544', x1 = x + 4, w1 = w - 8, y1 = y + 6, h1 = h - 12;
-      let art = `<clipPath id="c-${r.id}">${rect(x1, y1, w1, h1, '#000')}</clipPath><g clip-path="url(#c-${r.id})">` + rect(x1, y1, w1, h1, `url(#${paper})`) + rect(x1, y1 + h1 - 22 * k, w1, 6 * k, '#fff') + rect(x1, y1 + h1 - 16 * k, w1, 17 * k, floor) + `<g transform="translate(${f(x)} ${f(y1 + h1 - 9 * k)}) scale(${k.toFixed(3)})">${inside(r, wu, v, has)}</g>`;
-      if (r.on) art += star(x1 + w1 - 20, y1 + 24, narrow ? 9 : 13) + star(x1 + w1 - 38, y1 + 42, narrow ? 5 : 7);
-      else {
-        const dust = Array.from({ length: 9 }, (_, q) => `<ellipse cx="${f(x1 + ((q * 53 + 17) % 97) / 97 * w1)}" cy="${f(y1 + h1 - 7 - (q * 7) % 13)}" rx="${8 + (q * 5) % 9}" ry="${4 + q % 3}" fill="#9aa0b0"/>`).join('');
-        art += rect(x1, y1, w1, h1, '#1a2342', 'opacity=".72"') + dust + line(`M${f(x1 + w1)} ${f(y1 + 46)}Q${f(x1 + w1 - 26)} ${f(y1 + 26)} ${f(x1 + w1 - 46)} ${f(y1)}M${f(x1 + w1)} ${f(y1 + 27)}Q${f(x1 + w1 - 16)} ${f(y1 + 16)} ${f(x1 + w1 - 27)} ${f(y1)}M${f(x1 + w1)} ${f(y1)}l-34 34M${f(x1 + w1)} ${f(y1)}l-15 40M${f(x1 + w1)} ${f(y1)}l-40 15`, '#b9c0d4', 1.5);
-      }
-      const label = r.on ? r.name : r.name + ', skipped', fs = narrow ? 13 : 16, lw = label.length * fs * .56 + 16;
-      art += '</g>' + rect(x1, y1, Math.min(lw, w1), fs + 12, r.on ? '#fff' : '#1a2342') + `<text x="${f(x1 + 8)}" y="${f(y1 + fs + 3)}" font-size="${fs}" font-weight="700" fill="${r.on ? NAVY : '#fff'}">${label}</text>`;
-      s += button(r.id, r.name, r.on, art + rect(x1, y1, w1, h1, 'transparent', 'class="ring"'));
-      if (r.type === 'kitchen' && r.on) {
-        const at = (dx, body) => `<g transform="translate(${f(x + dx * k)} ${f(y1 + h1 - 9 * k)}) scale(${k.toFixed(3)})">${body}</g>`, o = has('oven'), fr = has('fridge');
-        s += button('x-oven', 'Clean inside the oven', o, at(10, rect(0, -50, 50, 50, '#fff', `stroke="${NAVY}" stroke-width="2.500"`) + rect(7, -34, 36, 26, o ? '#ffb000' : NAVY, 'rx="3"') + (o ? star(19, -22, 10) + star(33, -16, 6) : line('M13-14l12-14', '#5470b8', 4)) + line('M8-42h.1M18-42h.1M28-42h.1', RED, 6) + tick(42, -52, o)))
-          + button('x-fridge', 'Clean inside the fridge', fr, at(wu - 60, rect(0, -104, 50, 104, fr ? '#d9f4ff' : '#a9e2ff', `rx="7" stroke="${NAVY}" stroke-width="2.500"`) + (fr ? line('M6-78h38M6-52h38M6-26h38', '#8fa4bf', 3) + rect(10, -92, 9, 13, RED) + rect(24, -90, 14, 11, YEL) + rect(9, -66, 15, 13, '#12806a') + star(36, -62, 8) + star(18, -14, 9) : line('M1-68h48', NAVY, 2.5) + line('M9-88v12M9-58v22', NAVY, 5)) + tick(44, -102, fr)));
+  // Equal shares: each cleaner takes jobs in list order; the job on the border is shared by two of them.
+  function schedule(jobs, crew) {
+    const work = jobs.filter(j => j.on && j.min > 0), end = work.reduce((n, j) => n + j.min, 0) / crew, at = {};
+    let who = 0, clock = 0;
+    for (const j of work) {
+      at[j.id] = [];
+      for (let left = j.min; left > 1e-6;) {
+        if (end - clock < 1e-6 && who < crew - 1) { who++; clock = 0; }
+        const min = who < crew - 1 ? Math.min(left, end - clock) : left;
+        at[j.id].push({ who, from: clock, min }); clock += min; left -= min;
       }
     }
-    const pat = (id, w, h, body) => `<pattern id="${id}" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${body}</pattern>`;
-    return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Your home, cut open. Tap a room to skip it or bring it back."><defs>`
-      + pat('pLiving', 26, 26, rect(0, 0, 26, 26, '#ffe9b8') + rect(0, 0, 11, 26, '#ffdc91')) + pat('pKitchen', 24, 24, rect(0, 0, 24, 24, '#ffb9a8') + rect(0, 0, 12, 12, '#ffa38e') + rect(12, 12, 12, 12, '#ffa38e'))
-      + pat('pHall', 30, 30, rect(0, 0, 30, 30, '#c5ecd9') + p('M15 5l8 10-8 10-8-10z', '#a5dcc3')) + pat('pBath', 18, 18, rect(0, 0, 18, 18, '#5fb4ea') + line('M0 0H18M0 0V18', '#8fd0f7', 2.5))
-      + pat('pBed0', 28, 28, rect(0, 0, 28, 28, '#cfe3ff') + '<circle cx="7" cy="7" r="4" fill="#a4c8ff"/><circle cx="21" cy="21" r="4" fill="#a4c8ff"/>') + pat('pBed1', 24, 24, rect(0, 0, 24, 24, '#ffd9e6') + line('M12 0V24', '#ffb3cd', 5)) + pat('pBed2', 32, 24, rect(0, 0, 32, 24, '#dff0b8') + line('M0 18l16-12 16 12', '#bcdc7c', 5))
-      + pat('tiles', 24, 12, rect(0, 0, 24, 12, '#fff') + rect(0, 0, 12, 12, NAVY)) + `</defs>${s}</svg>`;
+    return { at, end };
   }
-  const api = { plan, draw };
+  const api = { schedule };
   if (typeof module !== 'undefined') module.exports = api; else root.DRAW = api;
 })(this);
 </script>
@@ -621,69 +470,64 @@ const KIT = (() => {
 </script>
 <script>
 {
-  const { $, el, redraw, onPick, money } = KIT, C = CALC;
-  const narrow = matchMedia('(max-width:620px)');
-  const a = KIT.app(C, (v, q) => {
-    redraw($('plan'), DRAW.draw(v, narrow.matches));
-    $('tasks').replaceChildren(...C.TASKS[v.kind].map(t => el('li', { textContent: t })));
-    if (q.error) return;
-    const t = C.visit(q);
-    $('visit').textContent = `About ${t.hours} ${t.hours === 1 ? 'hour' : 'hours'} with ${t.crew === 1 ? 'one cleaner' : t.crew + ' cleaners'}`;
-  });
-  // Starburst and foam
-  $('rays').setAttribute('d', 'M' + Array.from({ length: 44 }, (_, i) => { const t = i / 44 * 6.283, d = i % 2 ? 80 : 99; return `${(Math.cos(t) * d).toFixed(1)} ${(Math.sin(t) * d).toFixed(1)}`; }).join('L') + 'z');
-  $('foam').innerHTML = [0, 1].map(k => Array.from({ length: 38 }, (_, i) => `<circle cx="${i * 33 + k * 14}" cy="${k ? 62 : 46 + (i * 7) % 12}" r="${18 + (i * 11 + k * 5) % 15}" fill="${k ? '#fff' : '#cfe8ff'}"/>`).join('')).join('') + '<path d="M0 60H1300V80H0z" fill="#fff"/>';
-  narrow.onchange = () => a.paint();
+  const { $, el, money } = KIT, C = CALC;
+  const WORK = { living: 'Dusting, vacuuming, mopping', kitchen: 'Counters, stove top, sink, floor', bedroom: 'Dusting, floor, bed, bins', bathroom: 'Toilet, sink, tub and shower, floor', hall: 'Dusting and floor',
+    oven: 'Racks, walls and door', fridge: 'Shelves and drawers', windows: 'Every room except the hall', cabinets: 'Shelves and doors', laundry: 'One load' };
+  const cap = s => s[0].toUpperCase() + s.slice(1), toggle = (list, id) => list.includes(id) ? list.filter(x => x !== id) : [...list, id];
+  const extra = x => a.set({ extras: toggle(a.values.extras, x), skip: ['oven', 'fridge', 'cabinets'].includes(x) ? a.values.skip.filter(r => r !== 'kitchen') : a.values.skip });
 
-  // The sentence is the form.
+  const a = KIT.app(C, (v, q) => {
+    const jobs = C.jobs(v, a.rates), t = q.error ? { crew: 1, hours: 0 } : C.visit(q), plan = DRAW.schedule(jobs, t.crew), span = Math.max(60, Math.ceil(plan.end / 30) * 30);
+    const time = q.error ? '–' : `${t.hours} ${t.hours === 1 ? 'hour' : 'hours'}`, crew = t.crew === 1 ? 'one cleaner' : `${t.crew} cleaners`;
+    $('visit').textContent = q.error ? 'No rooms chosen' : `About ${time}, ${crew}`;
+    // Work order: one row per room, with its place in the visit.
+    const step = span > 240 ? 60 : 30, marks = Array.from({ length: Math.floor(span / step) + 1 }, (_, i) => i * step);
+    $('axis').replaceChildren(...marks.map(m => el('span', { style: `left:${m / span * 100}%`, textContent: m % 60 ? `${Math.floor(m / 60)}:30` : `${m / 60} h` })));
+    const row = j => {
+      const parts = plan.at[j.id] || [], box = el('input', { type: 'checkbox', checked: j.on });
+      box.dataset.job = j.id;
+      box.onchange = () => j.extra ? extra(j.type) : a.set({ skip: toggle(a.values.skip, j.id) });
+      return el('label', { className: 'job' + (j.on ? '' : ' off') }, box, el('b', { textContent: j.name }), el('span', { className: 'does', textContent: WORK[j.type] }),
+        el('span', { className: 'min', textContent: j.on ? `${Math.round(j.min)} min` : j.extra ? `+${Math.round(j.min)} min` : 'Skipped' }),
+        el('span', { className: 'lane', style: `--n:${span / step}` }, ...parts.map(p => el('i', { className: 'w' + p.who, style: `left:${p.from / span * 100}%;width:${p.min / span * 100}%`, title: `Cleaner ${p.who + 1}` }))));
+    };
+    const held = document.activeElement?.dataset?.job;
+    $('rooms').replaceChildren(...jobs.filter(j => !j.extra).map(row));
+    $('extras').replaceChildren(...jobs.filter(j => j.extra).map(row));
+    if (held) document.querySelector(`[data-job="${held}"]`)?.focus({ preventScroll: true });
+    $('crew').hidden = t.crew === 1;
+    $('crew').replaceChildren(...Array.from({ length: t.crew }, (_, i) => el('span', {}, el('i', { className: 'w' + i }), `Cleaner ${i + 1}`)));
+  });
+
   const pick = (key, label, options) => {
-    const s = el('select', { id: key, 'aria-label': label }, ...options.map(([value, textContent]) => el('option', { value, textContent })));
+    const s = el('select', { id: key }, ...options.map(([value, textContent]) => el('option', { value, textContent })));
     s.onchange = () => a.set({ [key]: typeof a.values[key] === 'number' ? +s.value : typeof a.values[key] === 'boolean' ? s.value === 'true' : s.value });
     a.onPaint(() => { s.value = String(a.values[key]); });
-    return s;
+    return el('label', {}, label, s);
   };
-  const stay = (s, mark) => el('span', { className: 'stay' }, s, mark); // keeps the comma next to its field
-  const count = (n, s) => Array.from({ length: n }, (_, i) => [i + 1, `${i + 1} ${s}${i ? 's' : ''}`]);
-  $('say').append('My home has ', pick('bedrooms', 'Bedrooms', count(5, 'bedroom')), ' and ', stay(pick('bathrooms', 'Bathrooms', count(4, 'bathroom')), ','), ' the rooms are ',
-    pick('size', 'Room size', [['small', 'small'], ['average', 'average'], ['large', 'large']]), ' and there are ', stay(pick('pets', 'Pets', [['false', 'no pets'], ['true', 'pets']]), '.'), ' I need a ',
-    stay(pick('kind', 'Type of clean', Object.entries(C.KIND).map(([k, x]) => [k, x.label])), '.'));
+  const count = n => Array.from({ length: n }, (_, i) => [i + 1, i + 1]);
+  $('home').append(pick('bedrooms', 'Bedrooms', count(5)), pick('bathrooms', 'Bathrooms', count(4)), pick('size', 'Room size', [['small', 'Small'], ['average', 'Average'], ['large', 'Large']]), pick('pets', 'Pets', [['false', 'No pets'], ['true', 'Pets at home']]));
 
-  const toggle = (list, id) => list.includes(id) ? list.filter(x => x !== id) : [...list, id];
-  const extra = x => a.set({ extras: toggle(a.values.extras, x), skip: ['oven', 'fridge', 'cabinets'].includes(x) ? a.values.skip.filter(r => r !== 'kitchen') : a.values.skip });
-  onPick($('plan'), k => k.startsWith('x-') ? extra(k.slice(2)) : a.set({ skip: toggle(a.values.skip, k) }));
-
-  // The next twelve weeks: a full bubble is a visit.
-  const weeks = (f, on) => { const every = { once: 99, monthly: 4, biweekly: 2, weekly: 1 }[f]; return `<svg viewBox="0 0 480 36" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => i % every ? `<circle cx="${20 + i * 40}" cy="18" r="5" fill="${on ? '#8fc0ff' : '#a9c6ea'}"/>` : `<circle cx="${20 + i * 40}" cy="18" r="16" fill="${on ? '#ffd21f' : '#1c6fe8'}"/><path d="M${11 + i * 40} 16q1-7 8-8" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/>`).join('')}</svg>`; };
-  // Every rhythm shows its own price, so nobody has to click through them.
-  $('freq').append(a.choice('freq', 'How often should we come?', v => Object.entries(C.FREQ).map(([value, label]) => {
-    const disabled = v.kind === 'moveout' && value !== 'once', q = a.price({ freq: value }), full = a.price({ freq: 'once' });
-    const save = q.error || disabled ? 0 : full.price - q.price;
-    return { value, disabled, html: `${label[0].toUpperCase()}${label.slice(1)}${weeks(value, a.values.freq === value)}<b>${q.error || disabled ? '–' : C.shown(q)}</b><em>${save >= 1 ? `Save ${money(save)} a visit` : ''}</em>` };
+  const face = q => q.error ? '–' : C.shown(q);
+  $('kind').append(a.choice('kind', 'Type of clean', () => Object.entries(C.KIND).map(([value, k]) => ({ value, html: `<b>${cap(k.label)}</b><strong>${face(a.price({ kind: value }))}</strong><ul>${C.TASKS[value].map(t => `<li>${t}</li>`).join('')}</ul>` }))));
+  // Price per visit and what it adds up to in four weeks.
+  $('freq').append(a.choice('freq', 'How often', v => Object.entries(C.FREQ).map(([value, label]) => {
+    const disabled = v.kind === 'moveout' && value !== 'once', q = a.price({ freq: value }), full = a.price({ freq: 'once' }), none = q.error || disabled, save = none ? 0 : Math.round(full.price) - Math.round(q.price), n = { monthly: 1, biweekly: 2, weekly: 4 }[value];
+    return { value, disabled, html: `<b>${cap(label)}</b><strong>${none ? '–' : `${C.shown(q)} per visit`}</strong><em>${save >= 1 ? `${money(save)} less per visit` : ''}</em><em>${n && !none ? `${money(Math.round(q.price) * n)} in 4 weeks` : ''}</em>` };
   })));
-  const N = '#0b1f5c', art = {
-    oven: `<path d="M34 34h52v56H34z" fill="#fff" stroke="${N}" stroke-width="4"/><path d="M42 56h36v25H42z" fill="#ffb000" stroke="${N}" stroke-width="3"/><path d="M43 45h.1M54 45h.1M65 45h.1" stroke="#f0362f" stroke-width="7" stroke-linecap="round"/>`,
-    fridge: `<path d="M40 24h40v72H40z" fill="#fff" stroke="${N}" stroke-width="4"/><path d="M40 48h40M48 33v8M48 57v14" stroke="${N}" stroke-width="4"/>`,
-    windows: `<path d="M32 32h56v54H32z" fill="#7cc8f5" stroke="${N}" stroke-width="4"/><path d="M60 32v54M32 59h56" stroke="#fff" stroke-width="5"/><path d="M58 72l24-18" stroke="${N}" stroke-width="9"/><path d="M70 63l14 24" stroke="#f0362f" stroke-width="7" stroke-linecap="round"/>`,
-    cabinets: `<path d="M28 40h64v42H28z" fill="#a86030" stroke="${N}" stroke-width="4"/><path d="M60 40v42" stroke="${N}" stroke-width="3"/><path d="M34 46h20v30H34z" fill="#ffe9b8"/><path d="M38 76V62h6v14zM47 76V66h5v10z" fill="#f0362f"/><path d="M67 56v11" stroke="#ffd21f" stroke-width="5" stroke-linecap="round"/>`,
-    laundry: `<path d="M34 54q4-22 20-14 12-12 22 2 12 0 11 14z" fill="#fff" stroke="${N}" stroke-width="4"/><path d="M30 54h60l-8 36H38z" fill="#1c6fe8" stroke="${N}" stroke-width="4"/><path d="M42 64l3 18M60 64v18M78 64l-3 18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
-  };
-  $('extras').append(...Object.entries(C.EXTRAS).map(([k, label]) => {
-    const box = a.toggle(label, () => a.values.extras.includes(k), () => extra(k));
-    box.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 120 120" aria-hidden="true">${art[k]}</svg>`);
-    a.onPaint(() => box.classList.toggle('on', a.values.extras.includes(k)));
-    return box;
-  }));
 
   // The next six working days, Sundays off.
   const days = [], d = new Date();
   while (days.length < 6) { d.setDate(d.getDate() + 1); if (d.getDay()) days.push(new Date(d)); }
-  const name = (x, o) => x.toLocaleDateString('en-US', o);
+  const name = (x, o) => x.toLocaleDateString('en-US', o), brief = x => name(x, { weekday: 'short', month: 'short', day: 'numeric' });
   let day = days[0];
+  const first = () => { $('first').textContent = `First visit ${brief(day)}`; };
   $('days').append(...days.map((x, i) => {
     const input = el('input', { type: 'radio', name: 'day', value: i, checked: !i, 'aria-label': name(x, { weekday: 'long', month: 'long', day: 'numeric' }) });
-    input.onchange = () => { day = x; };
-    return el('label', {}, input, el('span', {}, name(x, { weekday: 'short' }), el('b', { textContent: x.getDate() }), name(x, { month: 'short' })));
+    input.onchange = () => { day = x; first(); };
+    return el('label', {}, input, el('span', { textContent: brief(x) }));
   }));
+  first();
   a.extra = () => [`First day: ${name(day, { weekday: 'long', month: 'long', day: 'numeric' })}`];
   a.paint();
 }
