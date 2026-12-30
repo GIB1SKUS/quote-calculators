@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Draw your fence | Sample Fence Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;900&family=Sofia+Sans+Semi+Condensed:wght@400;700;800&display=swap">
 <style>
-:root { --ink:#17251a; --soft:#526054; --page:#fff; --line:#d5dcd3; --edge:#8d9a8d; --accent:#1d4a27; --on:#fff; --focus:#e08a00; --r:4px; --ownerBg:#17301c; --ownerInk:#eef5ea;
-  --display:"Franklin Gothic Medium","Franklin Gothic","Helvetica Neue Condensed","Arial Narrow","Roboto Condensed",Impact,sans-serif; --body:"Franklin Gothic Book","Helvetica Neue",Arial,Roboto,sans-serif; }
+/* The page digs down: lawn, topsoil, clay, rock. */
+:root { --ink:#1c1208; --soft:#5e4a38; --page:#2a2320; --line:#1c120833; --edge:#1c1208; --accent:#ff5a1f; --on:#1c1208; --focus:#ffe600; --r:0px; --ownerBg:#2a2320; --ownerInk:#efe3d0;
+  --display:"Sofia Sans Extra Condensed","Arial Narrow","Roboto Condensed",Impact,sans-serif; --body:"Sofia Sans Semi Condensed","Arial Narrow","Roboto Condensed",sans-serif; }
 * { box-sizing:border-box; min-width:0; }
 [hidden] { display:none !important; }
 html { scroll-padding-top:16px; }
@@ -69,84 +72,112 @@ form .msg { margin:0 0 12px; }
 @media (max-width:900px) { #owner { grid-template-columns:minmax(0,1fr); gap:28px; } }
 @media (max-width:560px) { .owner > div { padding:32px 18px; } #rates { columns:1; } }
 
-.in { max-width:1360px; margin:auto; padding-inline:24px; }
-header { background:#17301c; color:#fff; }
-header .in { padding-block:16px 18px; }
-.brand { font-size:15px; }
-h1 { font-size:clamp(34px,5vw,58px); line-height:1; font-weight:500; margin:18px 0 8px; }
-.yard { background:#5d9a48; position:relative; }
-.yard .stage { max-width:1360px; margin:auto; position:relative; }
-#plan { touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+body { font-size:18px; }
+.in { max-width:1360px; margin:auto; padding-inline:28px; }
+.yard { background:#7d9f35; position:relative; overflow:hidden; }
+.brand { position:relative; z-index:1; padding:16px 28px 0; color:#1c1208; }
+.brand b { font:900 26px/1 var(--display); }
+#plan { user-select:none; -webkit-user-select:none; touch-action:pan-y; }
 #plan svg { width:100%; height:auto; overflow:visible; }
-.yard { overflow:hidden; }
-.hit { cursor:pointer; fill:none; } .tag { cursor:pointer; }
+.hit, .tag { cursor:pointer; }
 .corner { cursor:grab; touch-action:none; } .corner:active { cursor:grabbing; }
-.corner:hover .dot, .corner:focus-visible .dot { fill:#ffe14d; } .corner:focus-visible { outline:none; }
-.price { position:absolute; right:24px; top:24px; width:330px; background:#fff; padding:22px; border-radius:4px; box-shadow:0 10px 0 -4px #2c5a2b; }
-.price .total { font-size:35px; font-weight:500; white-space:nowrap; }
-.price a { display:block; text-align:center; text-decoration:none; margin-top:16px; }
-#facts { margin:4px 0 12px; }
-.tools { background:#17301c; color:#fff; }
-.tools .in { display:flex; flex-wrap:wrap; gap:10px 28px; align-items:center; padding-block:12px; min-height:70px; }
-.tools button { min-height:44px; padding:8px 14px; background:#fff; color:#17251a; border:0; border-radius:4px; }
-.tools .set { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-.tools .push { margin-left:auto; }
-#notice { background:#ffe14d; color:#17251a; padding:12px 24px; text-align:center; }
-main { padding-block:44px; }
-h2 { font-size:32px; font-weight:500; line-height:1.1; }
-legend { font-size:22px; font-weight:500; }
-.material { margin-bottom:0; }
-.material legend { font-size:32px; }
-.material .choices { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:16px; }
-.material .choices span { padding:0 0 12px; overflow:hidden; height:100%; border-width:2px; }
-.material .choices i { display:block; height:74px; margin-bottom:10px; }
-.material .choices b, .material .choices em { display:block; padding:0 14px; font-style:normal; }
-.material .choices b { font:500 21px/1.3 var(--display); }
-.front { background:#dff0f6; margin-top:44px; }
-.front svg { width:100%; height:clamp(190px,20vw,290px); }
-.opts { display:flex; flex-wrap:wrap; gap:28px 56px; padding-block:32px; align-items:flex-end; }
-.send { background:#eef4ea; }
-.send .in { padding-block:48px; display:grid; grid-template-columns:minmax(0,1fr) 400px; gap:64px; align-items:start; }
-.bill { max-width:460px; margin-top:16px; }
-.bar { position:sticky; bottom:0; z-index:2; display:none; background:#17301c; color:#fff; padding:10px 18px; }
-.bar b { font:500 24px var(--display); }
-.bar a { background:#ffe14d; color:#17251a; text-decoration:none; padding:10px 18px; border-radius:4px; font-weight:700; }
-@media (max-width:1000px) { .price { position:static; width:auto; border-radius:0; box-shadow:none; } .price a, .price .total { display:none; } .price #facts { margin:0; } .price { padding:14px 16px; } .bar { display:flex; } }
+.corner:hover .dot, .corner:focus-visible .dot { fill:#ffe600; } .corner:focus-visible { outline:none; }
+.side { position:absolute; z-index:1; right:28px; top:62px; width:min(27vw,390px); }
+/* Line-marking paint on the grass */
+h1 { font:900 clamp(58px,6.7vw,104px)/.82 var(--display); color:#fff; letter-spacing:-.005em; }
+.side > p { color:#1c1208; margin:14px 0 22px; max-width:30ch; line-height:1.35; font-weight:700; }
+/* The contractor's yard sign, on two wire legs */
+.sign { position:relative; background:#fff; border:7px solid #ff5a1f; padding:14px 18px 16px; margin-bottom:64px; }
+.sign::before, .sign::after { content:""; position:absolute; top:calc(100% + 7px); width:5px; height:52px; background:#3b3a36; }
+.sign::before { left:18%; } .sign::after { right:18%; }
+.sign .total { font-weight:900; font-size:clamp(34px,3.5vw,54px); line-height:.95; white-space:nowrap; }
+#facts { margin:4px 0 12px; line-height:1.3; }
+.go { display:block; text-align:center; text-decoration:none; background:#ff5a1f; color:#1c1208; font:900 27px/1 var(--display); padding:12px; }
+/* A tape measure holds the tools */
+.tape { background:#ffd900; position:relative; border-block:3px solid #1c1208; }
+.tape::before { content:""; display:block; height:17px; background:repeating-linear-gradient(90deg,#1c1208 0 2px,transparent 2px 96px) 0 0/100% 17px no-repeat,repeating-linear-gradient(90deg,#1c1208 0 1.500px,transparent 1.500px 24px) 0 0/100% 11px no-repeat,repeating-linear-gradient(90deg,#1c1208 0 1px,transparent 1px 12px) 0 0/100% 6px no-repeat; }
+.tape .in { display:flex; flex-wrap:wrap; gap:6px 40px; align-items:center; padding-block:4px 12px; }
+.tape .set { display:flex; flex-wrap:wrap; gap:4px 20px; align-items:center; }
+.tape .push { margin-left:auto; }
+.tape button { min-height:44px; padding:0; background:none; border:0; font-weight:800; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:5px; }
+.tape button:hover { color:#b32d00; }
+.tape b { font:900 34px/1 var(--display); }
+.tape input { width:86px !important; font:900 34px/1 var(--display); background:none; border:0; border-bottom:4px solid #1c1208; padding:2px 4px; }
+.tape :focus-visible { outline-color:#1c1208; }
+#notice { background:#1c1208; color:#ffe600; padding:12px 28px; }
+/* Five panels make one fence */
+.ground { background:#5b3a22; color:#fff3dd; }
+.material legend { font:900 clamp(40px,4.600vw,66px)/.9 var(--display); color:#1c1208; padding:34px 28px 0; background:#bfe0dd; display:block; width:100%; }
+.material .choices { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; margin:0; }
+.material .choices span { background:none; border:0; padding:0; color:#fff3dd; position:relative; height:100%; }
+.material .choices svg { width:calc(100% + 1px); max-width:none; height:auto; background:#bfe0dd; }
+.material em { display:block; font-style:normal; background:#5b3a22; padding:2px 14px 20px 34px; margin-top:-26px; position:relative; }
+.material em b { display:block; font:900 36px/1 var(--display); }
+.material .choices input:checked + span { background:none; color:#ffe600; }
+.material .choices input:checked + span em::before { content:""; position:absolute; left:12px; top:9px; border:solid transparent; border-width:9px 0 9px 14px; border-left-color:#ffe600; }
+.material .choices input:focus-visible + span { outline:4px solid #ffe600; outline-offset:-6px; }
+.material .choices label:hover em b { text-decoration:underline; text-decoration-thickness:3px; }
+.opts { display:flex; flex-wrap:wrap; gap:26px 64px; padding-block:26px 52px; align-items:flex-end; }
+.opts legend { font:900 32px/1 var(--display); }
+.opts .choices { gap:0; }
+.opts .choices span { background:none; border:3px solid #fff3dd; margin-right:-3px; padding:9px 18px; font-weight:800; min-height:52px; display:flex; align-items:center; gap:10px; }
+.opts .choices input:checked + span { background:#ffe600; border-color:#ffe600; color:#1c1208; }
+.opts .check { min-height:52px; font-weight:800; } .opts .check input { accent-color:#ffe600; width:28px; height:28px; }
+.edge { display:block; width:100%; height:34px; margin-bottom:-1px; }
+/* Clay */
+.send { background:#c8733a; color:#1c1208; }
+.send .in { padding-block:44px 64px; display:grid; grid-template-columns:minmax(0,1fr) 430px; gap:72px; align-items:start; }
+.send h2 { font:900 clamp(44px,5vw,72px)/.86 var(--display); }
+.bill { margin-top:22px; font-size:21px; }
+.bill .line { border-top:3px solid #1c1208; padding:9px 0; } .bill .line span:last-child { font:900 30px/1 var(--display); }
+.send .small { color:#1c1208; font-size:16px; max-width:56ch; }
+.board { background:#fff; border:7px solid #1c1208; padding:22px; }
+.board h2 { font-size:42px; margin-bottom:16px; }
+.board .text { border:0; border-bottom:3px solid #1c1208; background:#f6eedf; }
+.board .primary { font:900 32px/1 var(--display); }
+.board #sent pre { font-size:13px; }
+.owner h2 { font:900 40px/1 var(--display); }
+.owner input { border:0; }
+.bar { position:sticky; bottom:0; z-index:4; display:none; background:#fff; border-top:6px solid #ff5a1f; padding:8px 16px; }
+.bar b { font:900 32px/1 var(--display); } .bar .go { font-size:24px; padding:12px 16px; }
+@media (max-width:1000px) {
+  .brand { padding:12px 16px 0; }
+  .side { position:relative; right:auto; top:auto; width:auto; padding:14px 16px 0; } h1 { font-size:clamp(58px,17vw,96px); }
+  .side > p { margin:10px 0 0; max-width:none; }
+  .sign { border:0; background:none; padding:6px 0 0; margin:0; } .sign::before, .sign::after, .sign .total, .sign .go { display:none; } #facts { margin:0; }
+  .bar { display:flex; }
+}
 @media (max-width:760px) {
-  .in { padding-inline:16px; } main { padding-block:32px; }
-  .material .choices { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .send .in { grid-template-columns:minmax(0,1fr); gap:36px; }
-  .tools .push { margin-left:0; }
+  .in { padding-inline:16px; } .tape .push { margin-left:0; } .tape .set { gap:2px 18px; }
+    .material legend { padding:26px 16px 8px; }
+  .material .choices { grid-template-columns:repeat(6,minmax(0,1fr)); } .material .choices label { grid-column:span 2; } .material .choices label:nth-child(n+4) { grid-column:span 3; }
+  .material em { padding:0 4px 16px 20px; margin-top:-12px; font-size:15px; } .material em b { font-size:28px; } .material .choices input:checked + span em::before { left:5px; top:6px; border-width:7px 0 7px 10px; border-left-color:#ffe600; }
+  .send .in { grid-template-columns:minmax(0,1fr); gap:40px; padding-block:30px 48px; } .board { padding:18px; }
 }
 </style>
 </head>
 <body>
-<header><div class="in">
-  <div class="row brand"><b>Sample Fence Co.</b><span>Demo with sample prices</span></div>
-  <h1>Draw your fence, see the price</h1>
-  <p>Drag the white corners. Tap a side to type its length or add a gate.</p>
-</div></header>
 <section class="yard" aria-label="Your fence">
-  <div class="stage">
-    <div id="plan"></div>
-    <aside class="price">
+  <div class="row brand"><b>Sample Fence Co.</b><span>Demo with sample prices</span></div>
+  <div class="side">
+    <h1>Draw your fence</h1>
+    <p>Drag the white dots. Tap a side to set its length or add a gate.</p>
+    <div class="sign">
       <p id="error" class="msg" role="alert"></p>
       <div id="result"><div class="total" data-total aria-live="polite"></div><p id="facts"></p></div>
-      <a class="primary" href="#send-plan">Send my plan</a>
-    </aside>
+      <a class="go" href="#send-plan">Send my plan</a>
+    </div>
   </div>
+  <div id="plan"></div>
 </section>
+<div class="tape"><div class="in"><div class="set" id="side"></div><div class="set push" id="shapes"></div></div></div>
 <p id="notice" role="status"></p>
-<div class="tools"><div class="in">
-  <div class="set" id="side"></div>
-  <div class="set push" id="shapes"></div>
-</div></div>
-<main class="in"><div id="material"></div></main>
-<section class="front" aria-label="How it looks"><div id="front"></div></section>
-<div class="in opts" id="opts"></div>
-<section class="send" id="send-plan"><div class="in">
-  <div><h2>What the price covers</h2><div class="bill" id="groups"></div><p class="small" style="margin-top:12px">Estimate before tax and permits. The final price follows a site visit. Check your property line before you build.</p></div>
-  <div><h2 style="margin-bottom:16px">Send the plan with your lengths</h2><form id="form" novalidate>
+<main class="ground"><div id="material"></div><div class="in opts" id="opts"></div></main>
+<section class="send" id="send-plan">
+  <svg class="edge" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V12C1120 36 1060 8 960 20S800 34 700 16 520 30 410 20 240 6 150 22 50 28 0 14z" fill="#5b3a22"/></svg>
+  <div class="in">
+  <div><h2>What the price covers</h2><div class="bill" id="groups"></div><p class="small" style="margin-top:16px">Estimate before tax and permits. The final price follows a site visit. Check your property line before you build.</p></div>
+  <div class="board"><h2>Send this plan</h2><form id="form" novalidate>
   <label>Name<input class="text" name="name" autocomplete="name"></label>
   <label>Email or phone<input class="text" id="contact" name="contact" aria-describedby="contactErr"></label>
   <p id="contactErr" class="msg" role="alert"></p>
@@ -158,7 +189,9 @@ legend { font-size:22px; font-weight:500; }
   <pre id="mail"></pre>
 </div>
 </div>
-</div></section>
+</div>
+  <svg class="edge" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34V18L90 8 210 24 330 6 480 20 600 4 760 22 900 8 1010 26 1120 10 1200 20V34z" fill="#2a2320"/></svg>
+</section>
 <section class="owner" aria-label="Owner view">
   <div>
     <div class="row head">
@@ -172,7 +205,7 @@ legend { font-size:22px; font-weight:500; }
   </div>
 </section>
 
-<div class="bar row"><b data-total></b><a href="#send-plan">Send my plan</a></div>
+<div class="bar row"><b data-total></b><a class="go" href="#send-plan">Send my plan</a></div>
 <script>
 // Shared price engine. Knows nothing about fences or rooms: it only adds up a bill.
 (function (root) {
@@ -383,119 +416,199 @@ legend { font-size:22px; font-weight:500; }
       ...sides(v).map((s, i) => `Side ${i + 1}: ${s.len} ft${s.gates.map(x => x.kind === 'walk' ? ', walk gate' : ', driveway gate').join('')}`)];
   }
 
-  // ---------- Plan of the yard. 10 units = 1 ft. k = units per screen pixel, keeps labels readable on any width. ----------
-  const LINE = { pine: '#e8cd94', cedar: '#c9743d', vinyl: '#ffffff', chain: '#c9d2d6', aluminum: '#15191b' };
-  function drawPlan(v, { wide = true, k = 1, picked = null, bad = false } = {}) {
-    const S = 10, W = wide ? 1900 : LOT.w * S, H = LOT.h * S, pt = p => `${(p[0] * S).toFixed(1)} ${(p[1] * S).toFixed(1)}`;
-    const rect = (x, y, w, h, f, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${more}/>`;
-    const tree = (x, y, r) => `<g><circle cx="${x + r * .28}" cy="${y + r * .32}" r="${r}" fill="#1c4a22" opacity=".45"/><circle cx="${x}" cy="${y}" r="${r}" fill="#2f7034"/><circle cx="${x - r * .25}" cy="${y - r * .25}" r="${r * .68}" fill="#418842"/><circle cx="${x - r * .38}" cy="${y - r * .4}" r="${r * .32}" fill="#5ea353"/></g>`;
-    let s = rect(-3000, -50, 9000, H + 100, '#5d9a48');
-    for (let x = 0; x < LOT.w * S; x += 200) s += rect(x, 0, 100, H, '#67a551');
-    s += rect(900, 0, 140, 210, '#c3c1b9') + rect(520, 280, 260, 110, '#d8c9ae') + `<path d="M520 316H780M520 353H780M585 280V390M650 280V390M715 280V390" stroke="#c2b193" stroke-width="3"/>`;
-    s += rect(640, 480, 210, 110, '#eadfc6', 'rx="40"') + rect(654, 494, 182, 82, '#49b4cf', 'rx="32"') + `<path d="M680 520q20-12 40 0t40 0M730 550q20-12 40 0t40 0" stroke="#a5e0ec" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-    // House from above: two roof planes and a chimney, light from the top left.
-    s += `<path d="M400 0H900V280L925 305H425L400 280z" fill="#1c4a22" opacity=".4"/>` + rect(400, 0, 500, 280, '#8d4a3a') + rect(400, 130, 500, 150, '#73382b');
-    for (let y = 22; y < 280; y += 22) s += `<path d="M400 ${y}H900" stroke="#5f2c22" stroke-opacity=".35" stroke-width="3"/>`;
-    s += rect(400, 126, 500, 9, '#a9604d') + rect(790, 50, 50, 44, '#5a5752') + rect(798, 58, 34, 28, '#2b2a28');
-    s += tree(330, 480, 62) + tree(960, 420, 48) + tree(90, 200, 44);
-    if (wide) s += tree(1390, 130, 90) + tree(1560, 60, 70) + tree(1800, 150, 105) + tree(1420, 780, 95) + tree(1640, 830, 80) + tree(1850, 740, 100) + tree(1380, 460, 60) + tree(1860, 440, 70);
-    const all = sides(v), color = LINE[v.material];
-    const d = 'M' + v.points.map(pt).join('L');
-    s += `<path d="${d}" transform="translate(9 11)" fill="none" stroke="#17351b" stroke-opacity=".5" stroke-width="13" stroke-linejoin="round"/>`;
-    s += `<path d="${d}" fill="none" stroke="${bad ? '#c1121f' : '#1d2a1c'}" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${color}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>`;
-    for (const o of all) {
-      const full = Math.hypot(o.b[0] - o.a[0], o.b[1] - o.a[1]), u = [(o.b[0] - o.a[0]) / full, (o.b[1] - o.a[1]) / full], at = t => [o.a[0] + u[0] * t, o.a[1] + u[1] * t];
-      const gap = (full - opening(o)) / (o.gates.length + 1);
-      let t = gap;
-      for (const g of o.gates) {
-        const w = OPEN[g.kind], a = at(t), b = at(t + w), leaf = g.kind === 'drive' ? w / 2 : w, swing = [a[0] + u[1] * leaf, a[1] - u[0] * leaf], back = [b[0] + u[1] * leaf, b[1] - u[0] * leaf], m = at(t + leaf);
-        s += `<path d="M${pt(a)}L${pt(b)}" stroke="#d9ecc9" stroke-width="18"/>`;
-        s += `<path d="M${pt(a)}L${pt(swing)}A${leaf * S} ${leaf * S} 0 0 1 ${pt(m)}" fill="#fff" fill-opacity=".3" stroke="#fff" stroke-width="4"/>`;
-        if (g.kind === 'drive') s += `<path d="M${pt(b)}L${pt(back)}A${leaf * S} ${leaf * S} 0 0 0 ${pt(m)}" fill="#fff" fill-opacity=".3" stroke="#fff" stroke-width="4"/>`;
-        t += w + gap;
-      }
-      s += `<path class="hit" data-side="${o.i}" d="M${pt(o.a)}L${pt(o.b)}" stroke="${picked === o.i ? '#ffe14d' : 'transparent'}" stroke-opacity=".55" stroke-width="${28 * k}" stroke-linecap="round"/>`;
-    }
-    // Labels sit beside the line, away from the middle of the yard.
-    for (const o of all) {
-      const mx = (o.a[0] + o.b[0]) / 2 * S, my = (o.a[1] + o.b[1]) / 2 * S, flat = Math.abs(o.b[0] - o.a[0]) >= Math.abs(o.b[1] - o.a[1]);
-      const lw = 58 * k, lh = 28 * k, off = 32 * k;
-      let x = flat ? mx : mx + (mx < 650 ? -1 : 1) * (off + 14 * k), y = flat ? my + (my < 440 ? -1 : 1) * off : my;
-      x = Math.min(LOT.w * S - lw / 2 - 4, Math.max(lw / 2 + 4, x)); y = Math.min(H - lh / 2 - 4, Math.max(lh / 2 + 4, y));
-      s += `<g data-side="${o.i}" class="tag">${rect((x - lw / 2).toFixed(1), (y - lh / 2).toFixed(1), lw.toFixed(1), lh.toFixed(1), picked === o.i ? '#ffe14d' : '#fff', `rx="${(6 * k).toFixed(1)}"`)}<text x="${x.toFixed(1)}" y="${(y + 5.5 * k).toFixed(1)}" text-anchor="middle" font-size="${(15 * k).toFixed(1)}" font-weight="700" fill="#17251a">${o.len} ft</text></g>`;
-    }
-    v.points.forEach((p, i) => {
-      const [x, y] = [p[0] * S, p[1] * S];
-      s += `<g data-k="p${i}" class="corner" role="button" tabindex="0" aria-label="${i === 0 || i === v.points.length - 1 ? 'End' : 'Corner'} ${i + 1} of the fence. Use the arrow keys to move it."><circle cx="${x}" cy="${y}" r="${22 * k}" fill="transparent"/><circle class="dot" cx="${x}" cy="${y}" r="${10 * k}" fill="#fff" stroke="#17251a" stroke-width="${3 * k}"/></g>`;
-    });
-    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMinYMin meet" role="group" aria-label="Plan of the yard with your fence">${s}</svg>`;
-  }
-
-  // Elevation to scale: 18 px = 1 ft. The person is 5 ft 8 in tall.
-  function drawFront(v) {
-    const has = k => v.gates.some(g => g.kind === k);
-    const S = 18, H = v.height * S, W = 1240, base = 200;
-    const step = { flat: 0, gentle: 6, steep: 13 }[v.ground];
-    const C = {
-      pine: ['#d9bd84', '#b8955a', '#a98448'], cedar: ['#b9764a', '#8f5230', '#7d4527'],
-      vinyl: ['#ffffff', '#cfd6d2', '#f3f5f3'], chain: ['none', '#8b979b', '#6f7c81'], aluminum: ['none', '#22292b', '#22292b'],
-    }[v.material];
-    const rect = (x, y, w, h, f, extra = '') => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${f}" ${extra}/>`;
-    const fill = (x, w, y0, h) => {
-      let s = '';
-      if (v.material === 'chain') {
-        s += rect(x, y0, w, h, 'url(#mesh)') + rect(x, y0, w, 3, C[1]) + rect(x, y0 + h - 3, w, 2, C[1]);
-      } else if (v.material === 'aluminum') {
-        for (let i = 4; i < w; i += 7) s += rect(x + i, y0, 2, h, C[1]);
-        s += rect(x, y0 + 8, w, 3, C[1]) + rect(x, y0 + h - 12, w, 3, C[1]);
-      } else {
-        const pw = v.material === 'vinyl' ? 12 : 8.25;
-        const n = Math.max(1, Math.round(w / pw)), p = w / n;
-        for (let i = 0; i < n; i++) {
-          const a = x + i * p, b = a + p;
-          s += v.material === 'vinyl' ? rect(a, y0, p, h, C[0], `stroke="${C[1]}" stroke-width="1"`)
-            : `<path d="M${a.toFixed(1)} ${y0 + h}V${y0 + 4}l2.5-4H${(b - 2.5).toFixed(1)}l2.5 4V${y0 + h}z" fill="${C[0]}" stroke="${C[1]}" stroke-width=".8"/>`;
-        }
-        if (v.material === 'vinyl') s += rect(x, y0 - 2, w, 6, C[2], `stroke="${C[1]}"`) + rect(x, y0 + h - 8, w, 6, C[2], `stroke="${C[1]}"`);
-      }
-      return s;
-    };
-    const plan = ['bay', has('walk') ? 'walk' : 'bay', has('drive') ? 'drive' : 'bay', 'bay', 'bay', 'bay', 'bay', 'bay', 'bay', 'bay'];
-    let x = 34, i = 0, body = '', ground = `M0 ${base + step}H34`;
-    const post = (px, y) => rect(px - 4, y - H - 6, 8, H + 6, C[2], `stroke="${C[1]}" stroke-width="1"`);
-    for (const kind of plan) {
-      if (x > W) break;
-      const w = (OPEN[kind] || BAY) * S, y = base - i * step + (step ? 10 : 0);
-      ground += `L${x} ${y}L${x + w} ${y - step}`;
-      if (kind === 'bay') body += fill(x, w, y - H, H - 3);
-      else {
-        const leaves = kind === 'drive' ? 2 : 1, lw = (w - 10) / leaves;
-        for (let k = 0; k < leaves; k++) {
-          const gx = x + 5 + k * lw;
-          body += fill(gx + 1, lw - 2, y - H + 6, H - 12)
-            + `<path d="M${gx + 3} ${y - 10}L${gx + lw - 3} ${y - H + 10}" stroke="${C[1]}" stroke-width="4"/>`
-            + rect(gx + 1, y - H + 6, lw - 2, H - 12, 'none', `stroke="${C[1]}" stroke-width="3"`);
-        }
-        body += `<circle cx="${kind === 'drive' ? x + w / 2 + 7 : x + w - 13}" cy="${y - H / 2}" r="3.5" fill="#1b211e"/>`;
-      }
-      body += post(x, y) + (x + w < W ? post(x + w, y) : '');
-      x += w; i++;
-    }
-    const top = base + (step ? 10 : 0) - H;
-    const px = 34 + ((has('walk') ? OPEN.walk : BAY) + (has('drive') ? OPEN.drive : BAY) + BAY * 1.5) * S, py = base + 18;
-    const person = `<g transform="translate(${px} ${py})"><ellipse cx="4" cy="0" rx="22" ry="4" fill="#17351b" opacity=".35"/><path d="M-9-46h18l-2 46h-6l-1-34-1 34h-6z" fill="#26405e"/><path d="M-12-82q12-7 24 0l3 34h-6l-2-20v24h-14v-24l-2 20h-6z" fill="#e2574c"/><circle cy="-93" r="9" fill="#a86d4a"/><path d="M-9.500-94q1-10 10-9 9 0 9 9-9-5-19 0z" fill="#2d1d15"/></g>`;
-    return `<svg viewBox="0 0 ${W} 250" preserveAspectRatio="xMinYMax slice" role="img" aria-label="Drawing of a ${v.height} ft ${MATERIALS[v.material].label} fence">
-      <defs><pattern id="mesh" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0L9 9M9 0L0 9" stroke="#8b979b" stroke-width="1"/></pattern></defs>
-      <path d="M0 150Q260 88 560 132T1240 96V250H0z" fill="#a9cf97"/>
-      ${body}<path d="${ground}L${W} ${base - i * step}V250H0z" fill="#5d9a48"/>${person}
-      <path d="M14 ${top}V${top + H}M9 ${top}h10M9 ${top + H}h10" stroke="#1b211e" stroke-width="1.5"/>
-      <text x="22" y="${top - 12}" font-size="15" font-weight="600" fill="#1b211e">${v.height} ft</text></svg>`;
-  }
-
   const usd = n => '$' + n.toLocaleString('en-US');
   const shown = q => `${usd(q.low)} – ${usd(q.high)}`;
-  const calc = { id: 'fence', subject: 'New fence quote request', start, rates, normalize, takeoff, compute, summary, shown, drawPlan, drawFront, sides, movePoint, addCorner, removeCorner, setSide, addGate, problem, valid, MATERIALS, SHAPES, LOT };
+  const calc = { id: 'fence', subject: 'New fence quote request', start, rates, normalize, takeoff, compute, summary, shown, opening, OPEN, HOUSE, sides, movePoint, addCorner, removeCorner, setSide, addGate, problem, valid, MATERIALS, SHAPES, LOT };
   if (typeof module !== 'undefined') module.exports = calc; else root.CALC = calc;
+})(this);
+</script>
+<script>
+// Fence pictures: the yard seen at an angle, late in the afternoon, and one panel of every material in the ground.
+(function (root) {
+  const C = typeof module !== 'undefined' ? require('./calc.js') : root.CALC;
+  const { LOT, HOUSE, OPEN } = C;
+
+  // Feet to drawing units. Depth is squeezed and leans right, so fences that run away from you still show a face.
+  const OFF = 92, LEAN = 2.4, DEEP = 7.2, UP = 9, H = 768;
+  const P = (x, y, z = 0) => [10 * x + LEAN * (LOT.h - y), OFF + DEEP * y - UP * z];
+  const toFeet = (X, Y) => { const y = (Y - OFF) / DEEP; return [(X - LEAN * (LOT.h - y)) / 10, y]; };
+  const NARROW = 10 * LOT.w + LEAN * LOT.h, WIDE = 2080;
+  const n1 = n => n.toFixed(1);
+  const pts = a => a.map(p => n1(p[0]) + ' ' + n1(p[1])).join('L');
+  const poly = (a, fill, more = '') => `<path d="M${pts(a)}z" fill="${fill}" ${more}/>`;
+  const dice = seed => () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+  // Sun is behind on the left: shadows fall to the right and towards you.
+  const SUN = [1.05, .5];
+  const shade = (a, b, h) => `M${pts([P(...a), P(...b), P(b[0] + SUN[0] * h, b[1] + SUN[1] * h), P(a[0] + SUN[0] * h, a[1] + SUN[1] * h)])}z`;
+
+  // A tree in gouache: a few overlapping crowns, then dabs of leaves, lighter towards the sun.
+  function tree(x, y, r, seed, tone = 0) {
+    const R = dice(seed), [cx, base] = P(x, y), cy = base - r * 1.45, c = [['#1f4a2c', '#2f6a34', '#5b9238', '#a9bf4a'], ['#4a4a1c', '#7a6a1f', '#b98a26', '#e7b83e'], ['#24473c', '#33695a', '#5a947a', '#9cc29a']][tone];
+    let s = `<path d="M${n1(cx - r * .1)} ${n1(base)}L${n1(cx - r * .05)} ${n1(cy)}h${n1(r * .12)}L${n1(cx + r * .12)} ${n1(base)}z" fill="#4b3222"/>`;
+    const lobes = Array.from({ length: 9 }, (_, i) => { const a = i / 9 * 6.283 + R() * .5; return [cx + Math.cos(a) * r * .55, cy + Math.sin(a) * r * .5, r * (.42 + R() * .16)]; });
+    s += `<g fill="${c[0]}">${[[cx, cy, r * .75], ...lobes].map(l => `<circle cx="${n1(l[0])}" cy="${n1(l[1])}" r="${n1(l[2])}"/>`).join('')}</g>`;
+    [[c[1], 46, .1, .85], [c[2], 40, -.16, .72], [c[3], 20, -.34, .5]].forEach(([col, count, shift, spread]) => {
+      let d = '';
+      for (let i = 0; i < count; i++) { const a = R() * 6.283, q = Math.sqrt(R()) * r * spread; d += `M${n1(cx + r * shift + Math.cos(a) * q)} ${n1(cy + r * shift + Math.sin(a) * q)}l${n1(3 + R() * 7)} ${n1(-2 - R() * 6)}`; }
+      s += `<path d="${d}" stroke="${col}" stroke-width="${n1(r * .13)}" stroke-linecap="round" fill="none"/>`;
+    });
+    return { y, s };
+  }
+  const treeShadow = (x, y, r) => { const [a, b] = P(x + r * .15, y + r * .06); return `<ellipse cx="${n1(a)}" cy="${n1(b)}" rx="${n1(r * 1.25)}" ry="${n1(r * .5)}" transform="rotate(14 ${n1(a)} ${n1(b)})"/>`; };
+
+  const TREES = [[8, 34, 74, 11, 0], [62, 80, 40, 23, 1], [101, 34, 52, 37, 2]];
+  const WIDE_TREES = [[139, 80, 92, 53, 0]];
+
+  function lawn(wide) {
+    const R = dice(77), W = wide ? 210 : LOT.w;
+    let s = `<rect x="-3000" y="-400" width="9000" height="2000" fill="#7d9f35"/>`;
+    for (let x = -40; x < 230; x += 16) s += poly([P(x, -30), P(x + 8, -30), P(x + 8, 110), P(x, 110)], '#8caf3d');
+    [['#5f8429', 300], ['#b3c84f', 170]].forEach(([c, count]) => {
+      let d = '';
+      for (let i = 0; i < count; i++) { const [x, y] = P(R() * W, R() * 96 - 6); d += `M${n1(x)} ${n1(y)}l${n1(R() * 4 - 2)} ${n1(-5 - R() * 7)}`; }
+      s += `<path d="${d}" stroke="${c}" stroke-width="2.4" stroke-linecap="round" fill="none"/>`;
+    });
+    // Driveway, deck, pool, vegetable beds.
+    s += poly([P(92, -12), P(105, -12), P(105, 21), P(92, 21)], '#cfc4ac') + `<path d="M${pts([P(92, 6), P(105, 6)])}M${pts([P(92, 14), P(105, 14)])}" stroke="#a99c80" stroke-width="2.5"/>`;
+    s += poly([P(50, 28), P(76, 28), P(76, 39), P(50, 39)], '#b9793f');
+    for (let y = 29.6; y < 39; y += 1.6) s += `<path d="M${pts([P(50, y), P(76, y)])}" stroke="#8d5628" stroke-width="2"/>`;
+    s += poly([P(50, 39), P(76, 39), P(76, 40.4), P(50, 40.4)], '#6d3f1c');
+    const ring = (rx, ry) => Array.from({ length: 40 }, (_, i) => { const a = i / 40 * 6.283, k = 1 + .13 * Math.cos(2 * a + .6); return P(73 + Math.cos(a) * rx * k, 53 + Math.sin(a) * ry * k); });
+    s += poly(ring(12.4, 7), '#f1e6cd') + poly(ring(10.8, 5.7), '#1d7f97') + poly(ring(10, 4.7).map(p => [p[0] + 3, p[1] + 5]), '#35a9bb');
+    s += `<path d="M${pts([P(67, 53)])}q14-8 28 0t28 0M${pts([P(71, 56)])}q12-7 24 0t24 0M${pts([P(70, 50)])}q9-5 18 0" stroke="#c9f0ea" stroke-width="3.500" fill="none" stroke-linecap="round"/>`;
+    for (const y of [47, 54]) {
+      s += poly([P(28, y), P(42, y), P(42, y + 4), P(28, y + 4)], '#4c2e1b') + poly([P(28, y + 4, 0), P(42, y + 4, 0), P(42, y + 4, 1), P(28, y + 4, 1)], '#a5672f');
+      for (let x = 29.5; x < 42; x += 2.4) { const [a, b] = P(x, y + 2, .4); s += `<path d="M${n1(a)} ${n1(b)}l-7-10M${n1(a)} ${n1(b)}l0-13M${n1(a)} ${n1(b)}l7-9" stroke="${y === 47 ? '#cfe06a' : '#3d6b2c'}" stroke-width="4.500" stroke-linecap="round"/>`; if (y === 54) s += `<circle cx="${n1(a + 5)}" cy="${n1(b - 4)}" r="3.400" fill="#e2401f"/>`; }
+    }
+    return s;
+  }
+
+  function house() {
+    const { x, y, w, h } = HOUSE, X = x + w, Y = y + h, top = 10, ridge = 19, m = y + h / 2, over = 1.6;
+    let s = poly([P(x, Y), P(X, Y), P(X, Y, top), P(x, Y, top)], '#f0e4cb') + poly([P(X, Y), P(X, y), P(X, y, top), P(X, m, ridge), P(X, Y, top)], '#d9c39c');
+    let d = '', e = '';
+    for (let z = 1.2; z < top; z += 1.2) d += `M${pts([P(x, Y, z), P(X, Y, z)])}`;
+    for (let z = 1.2; z < top; z += 1.2) e += `M${pts([P(X, Y, z), P(X, y, z)])}`;
+    s += `<path d="${d}" stroke="#d6c49d" stroke-width="2"/><path d="${e}" stroke="#b99f73" stroke-width="2"/>`;
+    const win = (a, b, z0, z1, fill = '#28434d') => poly([P(a - .5, Y, z0 - .5), P(b + .5, Y, z0 - .5), P(b + .5, Y, z1 + .5), P(a - .5, Y, z1 + .5)], '#fffaf0') + poly([P(a, Y, z0), P(b, Y, z0), P(b, Y, z1), P(a, Y, z1)], fill)
+      + poly([P(a, Y, z1), P(a + (b - a) * .5, Y, z1), P(a + (b - a) * .15, Y, z0), P(a, Y, z0)], '#6f98a0') + `<path d="M${pts([P((a + b) / 2, Y, z0), P((a + b) / 2, Y, z1)])}" stroke="#fffaf0" stroke-width="4"/>`;
+    s += win(43, 48.5, 3.4, 7.6) + win(56, 70, .4, 7.8, '#f2b84b') + win(79, 86, 3.4, 7.6);
+    // Roof: the near slope with shingles, a sliver of gable trim, a chimney.
+    const a = P(x - over, Y + 1.8, top - .9), b = P(X + over, Y + 1.8, top - .9), c = P(X + over, m, ridge), f = P(x - over, m, ridge);
+    s += poly([[a[0], a[1] + 9], [b[0], b[1] + 9], b, a], '#7a2f20') + poly([a, b, c, f], '#b8482c');
+    const R = dice(5); let l = '', k = '';
+    for (let r = 1; r < 8; r++) { const t = r / 8, y1 = a[1] + (f[1] - a[1]) * t, x1 = a[0] + (f[0] - a[0]) * t, x2 = b[0] + (c[0] - b[0]) * t; l += `M${n1(x1)} ${n1(y1)}H${n1(x2)}`; for (let i = 0; i < 13; i++) { const q = x1 + R() * (x2 - x1 - 26); k += `M${n1(q)} ${n1(y1 + 7)}h${n1(12 + R() * 12)}`; } }
+    s += `<path d="${l}" stroke="#8f3420" stroke-width="2.500"/><path d="${k}" stroke="#dc7046" stroke-width="8"/>` + `<path d="M${pts([f, c])}" stroke="#7a2f20" stroke-width="7" stroke-linecap="round"/><path d="M${pts([b, c])}" stroke="#fffaf0" stroke-width="7"/>`;
+    const [cx, cy] = P(80, m + 3, ridge - 2);
+    s += `<path d="M${n1(cx)} ${n1(cy + 14)}v-58h34v62z" fill="#a4512f"/><path d="M${n1(cx + 34)} ${n1(cy + 18)}v-62l10-7v58z" fill="#6f311c"/><path d="M${n1(cx - 4)} ${n1(cy - 50)}h42l10-7v8l-10 7h-42z" fill="#efe2c6"/>`;
+    return s;
+  }
+
+  const SKIN = {
+    pine: { face: '#e6c078', gap: '#b98b43', post: '#c79a52' }, cedar: { face: '#c56f36', gap: '#874118', post: '#9a4f20' },
+    vinyl: { face: '#fbf8ef', gap: '#cfcab9', post: '#ffffff' }, chain: { face: 'url(#mesh)', gap: '#dfe6e4', post: '#eef2f0' }, aluminum: { face: 'none', gap: '#1b1f21', post: '#111415' },
+  };
+
+  function bay(a, b, h, mat) {
+    const c = SKIN[mat], len = Math.hypot(b[0] - a[0], b[1] - a[1]), away = Math.abs(b[0] - a[0]) < Math.abs(b[1] - a[1]) * .7;
+    const at = (t, z) => P(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, z);
+    let s = c.face === 'none' ? '' : poly([at(0, .2), at(1, .2), at(1, h), at(0, h)], c.face, `stroke="${mat === 'chain' ? c.gap : c.post}" stroke-width="${mat === 'chain' ? 1.5 : 5}"`), d = '';
+    if (mat !== 'chain') { const n = Math.max(1, Math.round(len / (mat === 'vinyl' ? 1.3 : .8))); for (let i = 1; i < n; i++) d += `M${pts([at(i / n, .2), at(i / n, h)])}`; }
+    s += `<path d="${d}" stroke="${c.gap}" stroke-width="${mat === 'aluminum' ? 2.6 : 1.7}"/>`;
+    if (away && c.face !== 'none' && mat !== 'chain') s += poly([at(0, .2), at(1, .2), at(1, h), at(0, h)], '#2a1405', 'opacity=".24"');
+    if (mat === 'aluminum') s += `<path d="M${pts([at(0, h - .7), at(1, h - .7)])}M${pts([at(0, 1), at(1, 1)])}" stroke="${c.gap}" stroke-width="4"/>`;
+    else s += `<path d="M${pts([at(0, h), at(1, h)])}" stroke="${mat === 'vinyl' ? '#fff' : mat === 'chain' ? '#eef2f0' : '#f6d79a'}" stroke-width="${mat === 'chain' ? 4 : 3}" stroke-opacity="${mat === 'cedar' ? .6 : 1}"/>`;
+    return s;
+  }
+  const post = (p, h, mat) => `<path d="M${pts([P(p[0], p[1]), P(p[0], p[1], h + .5)])}" stroke="#2a1a0c" stroke-width="9" stroke-opacity=".55"/><path d="M${pts([P(p[0], p[1]), P(p[0], p[1], h + .6)])}" stroke="${SKIN[mat].post}" stroke-width="6"/>`;
+
+  const still = {}; // the lawn and the house never change, so they are drawn once
+  function drawPlan(v, { wide = true, k: k0 = 1, picked = null, bad = false } = {}) {
+    const k = wide ? k0 : k0 * .8;
+    const W = wide ? WIDE : NARROW, all = C.sides(v), h = v.height, mat = v.material, trees = wide ? [...TREES, ...WIDE_TREES] : TREES;
+    const base = still[wide] ||= { lawn: lawn(wide), house: house(), trees: trees.map(t => tree(...t)), shadows: trees.map(t => treeShadow(...t)).join('') };
+    const { x, y, w, h: d } = HOUSE;
+    const parts = [{ y: 5, s: base.house }, ...base.trees];
+    let shadows = `<path d="M${pts([P(x + w, y), P(x + w, y + d), P(x, y + d), P(x + 11, y + d + 5.5), P(x + w + 11, y + d + 5.5), P(x + w + 11, y + 5)])}z"/>` + base.shadows, over = '';
+    for (const o of all) {
+      const full = Math.hypot(o.b[0] - o.a[0], o.b[1] - o.a[1]), at = t => [o.a[0] + (o.b[0] - o.a[0]) * t / full, o.a[1] + (o.b[1] - o.a[1]) * t / full];
+      const gap = (full - C.opening(o)) / (o.gates.length + 1);
+      let t = 0;
+      const run = to => {
+        const n = Math.max(1, Math.ceil((to - t) / 8 - .01)), step = (to - t) / n;
+        for (let i = 0; i < n; i++) { const a = at(t + i * step), b = at(t + (i + 1) * step), my = (a[1] + b[1]) / 2; parts.push({ y: my, s: bay(a, b, h, mat) }, { y: a[1] + .01, s: post(a, h, mat) }, { y: b[1] + .01, s: post(b, h, mat) }); }
+        shadows += `<path d="${shade(at(t), at(to), h)}"/>`;
+        t = to;
+      };
+      for (const g of o.gates) {
+        run(t + gap);
+        // Gates stand open into the yard.
+        const gw = OPEN[g.kind], a = at(t), b = at(t + gw), leaf = g.kind === 'drive' ? gw / 2 : gw, u = [(o.b[0] - o.a[0]) / full, (o.b[1] - o.a[1]) / full];
+        const swing = (from, dir) => { const e = [from[0] + (u[0] * .5 * dir + u[1] * .87) * leaf, from[1] + (u[1] * .5 * dir - u[0] * .87) * leaf], q = [P(...from, .4), P(...e, .4), P(...e, h - .4), P(...from, h - .4)]; parts.push({ y: (from[1] + e[1]) / 2, s: bay(from, e, h - .4, mat) + `<path d="M${pts(q)}zM${pts([q[0], q[2]])}" fill="none" stroke="${mat === 'chain' || mat === 'aluminum' ? SKIN[mat].post : SKIN[mat].gap}" stroke-width="4"/>` }); };
+        swing(a, 1); if (g.kind === 'drive') swing(b, -1);
+        t += gw;
+      }
+      run(full);
+      const face = [P(...o.a), P(...o.b), P(...o.b, h), P(...o.a, h)], on = picked === o.i;
+      over += `<path class="hit" data-side="${o.i}" d="M${pts(face)}z" fill="transparent" stroke="${on ? '#ffe600' : 'transparent'}" stroke-width="${on ? 3 * k : 16 * k0}" stroke-linejoin="round"/>`;
+    }
+    parts.sort((a, b) => a.y - b.y);
+    // Lengths hang on surveyor's flags.
+    for (const o of all) {
+      const away = Math.abs(o.b[0] - o.a[0]) < Math.abs(o.b[1] - o.a[1]), near = o.b[1] > o.a[1] ? o.b : o.a, far = near === o.b ? o.a : o.b, t = away ? .62 : .5; // flags on deep sides stand closer to you
+      const [mx, my] = P(far[0] + (near[0] - far[0]) * t, far[1] + (near[1] - far[1]) * t), fy = my - h * UP - (wide ? 34 : 22) * k, fw = 62 * k, fh = 28 * k, on = picked === o.i, fx = Math.min(W - fw - 4, mx);
+      over += `<g data-side="${o.i}" class="tag"><path d="M${n1(fx)} ${n1(my)}V${n1(fy)}" stroke="#fff" stroke-width="${n1(2.2 * k)}"/><path d="M${n1(fx)} ${n1(fy)}h${n1(fw)}l${n1(-7 * k)} ${n1(fh / 2)}l${n1(7 * k)} ${n1(fh / 2)}h${n1(-fw)}z" fill="${on ? '#ffe600' : '#ff5a1f'}"/><text x="${n1(fx + 27 * k)}" y="${n1(fy + 20 * k)}" text-anchor="middle" font-size="${n1(18 * k)}" font-weight="800" fill="#1c1208">${o.len} ft</text></g>`;
+    }
+    v.points.forEach((p, i) => {
+      const [cx, cy] = P(...p);
+      over += `<g data-k="p${i}" class="corner" role="button" tabindex="0" aria-label="${i === 0 || i === v.points.length - 1 ? 'End' : 'Corner'} ${i + 1} of the fence. Use the arrow keys to move it."><circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(22 * k0)}" fill="transparent"/><circle class="dot" cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(10 * k)}" fill="#fff" stroke="${bad ? '#d1140a' : '#1c1208'}" stroke-width="${n1(3.5 * k)}"/></g>`;
+    });
+    const thin = mat === 'chain' || mat === 'aluminum';
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMinYMin meet" role="group" aria-label="Your yard with the fence">
+      <defs><pattern id="mesh" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M0 0L11 11M11 0L0 11" stroke="#e8eeec" stroke-width="1.700"/></pattern></defs>
+      ${base.lawn}<g fill="#2b4a16" opacity="${thin ? .34 : .5}">${shadows}</g>${parts.map(p => p.s).join('')}${over}</svg>`;
+  }
+
+  // One 8 ft bay from the front, 32 units to the foot, with the posts and concrete you never see again.
+  function drawPanel(mat, height, { person = false } = {}) {
+    const S = 32, W = 256, G = 292, h = height * S, y0 = G - h, c = SKIN[mat], R = dice(mat.length * 97 + mat.charCodeAt(0)), wood = mat === 'pine' || mat === 'cedar';
+    const rect = (x, y, w, hh, f, more = '') => `<rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(hh)}" fill="${f}" ${more}/>`;
+    let s = '';
+    if (wood) {
+      const n = 15, p = W / n, tones = mat === 'pine' ? ['#e6c078', '#dcb066', '#eccb8b', '#d9ab5d'] : ['#c56f36', '#b45f2a', '#d07f45', '#a95524'];
+      for (let i = 0; i < n; i++) {
+        const x = i * p, col = tones[Math.floor(R() * 4)];
+        s += `<path d="M${n1(x + .8)} ${G - 5}V${n1(y0 + 7)}l5-7h${n1(p - 11.6)}l5 7V${G - 5}z" fill="${col}"/>`;
+        let d = ''; for (let q = 0; q < 2; q++) { const gx = x + 4 + R() * (p - 8), gy = y0 + 14 + R() * h * .3; d += `M${n1(gx)} ${n1(gy)}q${n1(R() * 5 - 2.5)} ${n1(h * .2)} 0 ${n1(h * .3 + R() * h * .2)}`; }
+        s += `<path d="${d}" stroke="${c.gap}" stroke-width="1.300" fill="none" opacity=".75"/>`;
+        if (R() > .55) s += `<ellipse cx="${n1(x + p / 2)}" cy="${n1(y0 + 30 + R() * (h - 60))}" rx="2.300" ry="3.700" fill="${c.gap}"/>`;
+        for (const q of [.14, .5, .86]) s += `<circle cx="${n1(x + p / 2)}" cy="${n1(y0 + h * q)}" r="1.300" fill="#4b2a10"/>`;
+      }
+    } else if (mat === 'vinyl') {
+      for (let i = 0; i < 8; i++) s += rect(i * 32, y0, 32, h - 6, '#f8f5ea') + rect(i * 32 + 28, y0, 4, h - 6, '#d3cdb9');
+      s += rect(0, y0 - 3, W, 16, '#fff') + rect(0, y0 + 13, W, 4, '#c4bda6') + rect(0, G - 26, W, 18, '#fff') + rect(0, G - 8, W, 3, '#c4bda6');
+    } else if (mat === 'aluminum') {
+      for (let i = 0; i < 16; i++) s += rect(i * 16 + 5, y0 - 2, 5, h - 6, '#15191b');
+      s += rect(0, y0 + 14, W, 8, '#15191b') + rect(0, y0 + 42, W, 6, '#15191b') + rect(0, G - 34, W, 8, '#15191b');
+    } else {
+      let d = ''; for (let i = -14; i < 16; i++) d += `M${i * 18} ${G - 6}l${n1(h - 6)} ${n1(-h + 6)}M${i * 18} ${n1(y0)}l${n1(h - 6)} ${n1(h - 6)}`;
+      s += `<clipPath id="cl"><path d="M0 ${y0}H${W}V${G}H0z"/></clipPath><path clip-path="url(#cl)" d="${d}" stroke="#e9eeec" stroke-width="2" fill="none"/>` + rect(0, y0 - 3, W, 7, '#f4f7f6') + rect(0, y0 + 3, W, 2, '#8fa0a0');
+    }
+    // Posts run into the ground: a third of the height below grade, in concrete.
+    const depth = Math.min(92, h * .4), pw = wood ? 11 : 9;
+    const stand = x => `<path d="M${x - 24} ${G + 8}q-4 ${depth / 2} 3 ${depth}h42q7-${depth / 2} 3-${depth}z" fill="#b9b4a8"/><path d="M${x - 16} ${G + 22}h4m14 12h4m-19 20h4m20-8h3m-16 26h4" stroke="#837d70" stroke-width="4" stroke-linecap="round"/>` + rect(x - pw, y0 - 9, pw * 2, h + depth, c.post) + rect(x + pw - 6, y0 - 9, 6, h + depth, '#000', 'opacity=".2"') + (mat === 'vinyl' ? `<path d="M${x - pw - 3} ${y0 - 9}l${pw + 3}-11 ${pw + 3} 11z" fill="#fff"/>` : '');
+    let soil = '', stones = '', grass = '';
+    for (let i = 0; i < 24; i++) soil += `M${n1(R() * W)} ${n1(G + 18 + R() * 105)}l${n1(4 + R() * 9)} ${n1(R() * 4 - 2)}`;
+    for (let i = 0; i < 4; i++) stones += `<ellipse cx="${n1(48 + R() * 160)}" cy="${n1(G + 38 + R() * 80)}" rx="${n1(6 + R() * 9)}" ry="${n1(4 + R() * 5)}" fill="${['#a98f6d', '#7f6248', '#c0a886'][i % 3]}"/>`;
+    for (let x = 2; x < W; x += 5) grass += `M${x} ${G + 8}l${n1(R() * 8 - 4)} ${n1(-10 - R() * 13)}`;
+    const man = `<g transform="translate(150 ${G + 4})"><ellipse rx="44" ry="6" fill="#1c1208" opacity=".35"/><path d="M-20-86L-17 0H-3L0-62 4 0H18L20-86z" fill="#27415a"/><path d="M-24 0q0-9 10-9h11v9zM3 0v-9h11q10 0 10 9z" fill="#1c1208"/><path d="M-22-146q22-11 44 0l3 64h-50z" fill="#ffe600"/><path d="M-22-146l-14 44 24 16 5-8-14-13 9-26zM22-146l15 48-5 24h-9l2-22-12-34z" fill="#e8cf00"/><path d="M-14-94h12l3 9h-13zM22-76h10l-1 11h-8z" fill="#9b5e3a"/><path d="M-15-150v26h30v-26M-15-126h30v44h-30z" fill="#ff5a1f" opacity=".95"/><path d="M-6-160h12v14q-6 6-12 0z" fill="#8a5232"/><ellipse cy="-167" rx="12" ry="14" fill="#a8683f"/><path d="M-19-170q3-17 19-17t19 17z" fill="#fff"/><path d="M-22-171h44v5h-44z" fill="#dcd6c6"/></g>`;
+    return `<svg viewBox="0 0 ${W} 420" aria-hidden="true"><rect y="${G}" width="${W}" height="140" fill="#5b3a22"/><path d="${soil}" stroke="#3f2614" stroke-width="4" stroke-linecap="round"/>${stones}${stand(0)}${stand(W)}${s}${[0, W].map(x => rect(x - pw, y0 - 9, pw * 2, h + 9, c.post) + rect(x + pw - 6, y0 - 9, 6, h + 9, '#000', 'opacity=".2"')).join('')}
+      <path d="M0 ${G + 2}h${W}v12H0z" fill="#4d7324"/><path d="${grass}" stroke="#7d9f35" stroke-width="3.500" stroke-linecap="round"/>${person ? man : ''}</svg>`;
+  }
+
+  const api = { drawPlan, drawPanel, toFeet, NARROW, WIDE };
+  if (typeof module !== 'undefined') module.exports = api; else root.DRAW = api;
 })(this);
 </script>
 <script>
@@ -631,14 +744,13 @@ const KIT = (() => {
 </script>
 <script>
 {
-  const { $, el, redraw, app } = KIT, C = CALC;
+  const { $, el, redraw, app } = KIT, C = CALC, D = DRAW;
   const wide = matchMedia('(min-width:1001px)');
   let picked = 0, drag = null;
   const past = [];
   const a = app(C, (v, q) => {
     const w = $('plan').clientWidth || 1000;
-    redraw($('plan'), C.drawPlan(v, { wide: wide.matches, k: (wide.matches ? 1900 : 1300) / w, picked, bad: !!q.error }));
-    $('front').innerHTML = C.drawFront(v);
+    redraw($('plan'), D.drawPlan(v, { wide: wide.matches, k: (wide.matches ? D.WIDE : D.NARROW) / w, picked, bad: !!q.error }));
     const t = C.takeoff(v);
     $('facts').textContent = `${t.length} ft of fence, ${t.posts} posts, ${v.gates.length} ${v.gates.length === 1 ? 'gate' : 'gates'}`;
     if (!drag) tools();
@@ -668,7 +780,7 @@ const KIT = (() => {
   }
 
   // Drag corners. The line follows the finger; a move that does not fit is ignored.
-  const toFeet = e => { const m = $('plan').firstElementChild.getScreenCTM().inverse(); return [(e.clientX * m.a + m.e) / 10, (e.clientY * m.d + m.f) / 10]; };
+  const toFeet = e => { const m = $('plan').firstElementChild.getScreenCTM().inverse(); return D.toFeet(e.clientX * m.a + m.e, e.clientY * m.d + m.f); };
   $('plan').addEventListener('pointerdown', e => {
     const c = e.target.closest('.corner');
     if (!c) return;
@@ -703,18 +815,13 @@ const KIT = (() => {
   $('shapes').append(...Object.values(C.SHAPES).map(s => btn(s.label, () => { picked = 0; change({ ...a.values, points: s.points, gates: s.gates }); })),
     Object.assign(btn('Undo', () => { const p = past.pop(); if (p) a.set(p); }), { id: 'undo' }));
 
-  const skin = {
-    pine: 'repeating-linear-gradient(90deg,#d9bd84 0 15px,#b8955a 15px 17px)', cedar: 'repeating-linear-gradient(90deg,#b9764a 0 15px,#8f5230 15px 17px)',
-    vinyl: 'repeating-linear-gradient(90deg,#fff 0 22px,#cfd6d2 22px 24px)', aluminum: 'linear-gradient(#22292b,#22292b) 0 14px/100% 4px no-repeat,repeating-linear-gradient(90deg,#22292b 0 3px,#cfe3c4 3px 14px)',
-    chain: 'repeating-linear-gradient(45deg,#8b979b 0 1.5px,transparent 1.5px 9px),repeating-linear-gradient(-45deg,#8b979b 0 1.5px,#d9e8d1 1.5px 9px)',
-  };
   // The same drawing priced in every material.
-  $('material').append(a.choice('material', 'The same fence in five materials', () => Object.entries(C.MATERIALS).map(([value, m]) => {
+  $('material').append(a.choice('material', 'Pick what it is made of', () => Object.entries(C.MATERIALS).map(([value, m]) => {
     const q = a.price({ material: value });
-    return { value, html: `<i style="background:${skin[value]}"></i><b>${m.short}</b><em>${q.error ? '–' : C.shown(q)}</em>` };
+    return { value, html: D.drawPanel(value, Math.min(a.values.height, Math.max(...m.heights)), { person: a.values.material === value }) + `<em><b>${m.short}</b>${q.error ? '–' : C.shown(q)}</em>` };
   })));
   $('opts').append(a.choice('height', 'Height', v => [4, 6, 8].map(h => ({ value: h, label: h + ' ft', disabled: !C.MATERIALS[v.material].heights.includes(h) }))),
-    a.choice('ground', 'Ground', () => [{ value: 'flat', label: 'Flat' }, { value: 'gentle', label: 'Gentle slope' }, { value: 'steep', label: 'Steep slope' }]),
+    a.choice('ground', 'Ground', () => [['flat', 'Flat', 16], ['gentle', 'Gentle slope', 11], ['steep', 'Steep slope', 3]].map(([value, label, y]) => ({ value, html: `<svg width="34" height="20" aria-hidden="true"><path d="M0 18L34 ${y}V20H0z" fill="currentColor"/></svg>${label}` }))),
     a.toggle('Remove and haul away the old fence', () => a.values.removal, removal => a.set({ removal })));
   let width = 0;
   new ResizeObserver(() => { const w = $('plan').clientWidth; if (w !== width && !drag) { width = w; a.paint(); } }).observe($('plan'));
